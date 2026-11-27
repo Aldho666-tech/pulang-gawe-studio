@@ -1,0 +1,304 @@
+// =====================================================================
+//  SEMUA TEKS, HARGA & KONTEN WEBSITE ADA DI SINI.
+//  Teks dua bahasa ditulis sebagai { id: 'Indonesia', en: 'English' }.
+// =====================================================================
+
+// Lokasi gambar. Sekarang memakai gambar dari website lama.
+// Kalau gambar sudah dipindah ke folder /public, ganti jadi: const IMG = './';
+export const IMG = 'https://pgstudio.netlify.app/';
+
+
+export const BRAND = {
+  name: 'Pulang Gawe Studio',
+  // Logo dari file kamu (ada di folder public/)
+  logo: './logo-dark.png', // teks gelap, untuk latar putih
+  logoLight: './logo-light.png', // teks putih, untuk latar gelap
+  mark: './logo-mark.png', // ikon PG saja
+  markLight: './logo-mark-light.png', // ikon PG untuk latar gelap (animasi loading)
+  textLight: './logo-text-light.png', // tulisan logo untuk latar gelap (animasi loading)
+  team: IMG + 'orang berempat.png',
+  whatsapp: '62895610851104',
+  whatsappLabel: '+62 895-6108-51104',
+  instagram: 'https://www.instagram.com/pulanggawe_/',
+  instagramHandle: '@pulanggawe_',
+  tiktok: 'https://www.tiktok.com/@pulanggawee',
+  tiktokHandle: '@pulanggawee',
+};
+
+export const wa = (text) =>
+  `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text || 'Halo Pulang Gawe Studio, saya mau konsultasi.')}`;
+
+/* ---------------------------- NAVIGASI ---------------------------- */
+export const NAV = [
+  { path: '/about', label: { id: 'Tentang', en: 'About' } },
+  { path: '/services', label: { id: 'Layanan', en: 'Services' } },
+  { path: '/work', label: { id: 'Portofolio', en: 'Work' } },
+  { path: '/pricing', label: { id: 'Harga', en: 'Pricing' } },
+  { path: '/faq', label: { id: 'FAQ', en: 'FAQ' } },
+  { path: '/contact', label: { id: 'Kontak', en: 'Contact' } },
+];
+
+/* ---------------------------- TEKS UMUM ---------------------------- */
+export const UI = {
+  cta: { id: 'Konsultasi gratis', en: 'Free consultation' },
+  contact: { id: 'Hubungi kami', en: 'Contact us' },
+  seePricing: { id: 'Lihat harga', en: 'See pricing' },
+  seeServices: { id: 'Lihat layanan', en: 'Our services' },
+  seeAll: { id: 'Lihat semua', en: 'See all' },
+  seeWork: { id: 'Lihat portofolio', en: 'See our work' },
+  learnMore: { id: 'Selengkapnya', en: 'Learn more' },
+  ask: { id: 'Tanya layanan ini', en: 'Ask about this' },
+  scroll: { id: 'Scroll', en: 'Scroll' },
+  backTop: { id: 'Kembali ke atas', en: 'Back to top' },
+  rights: { id: 'Semua hak dilindungi.', en: 'All rights reserved.' },
+  ctaBand: {
+    label: { id: 'Siap mulai?', en: 'Ready to start?' },
+    title: { id: 'Yuk bikin sesuatu yang hebat, kerja bareng?', en: "Let's make something great, together?" },
+    sub: { id: 'Konsultasi pertama gratis. Ceritakan brand kamu, kami bantu susun langkah berikutnya.', en: 'The first consultation is free. Tell us about your brand and we will map out the next steps.' },
+  },
+  footer: {
+    about: { id: 'Creative agency yang fokus mengelola social media brand, plus website, fotografi, dan digital ads.', en: 'A creative agency focused on managing brand social media, plus websites, photography and digital ads.' },
+    menu: { id: 'Menu', en: 'Menu' },
+    follow: { id: 'Ikuti kami', en: 'Follow us' },
+    talk: { id: 'Ngobrol', en: 'Talk to us' },
+  },
+};
+
+/* ---------------------------- BERANDA ---------------------------- */
+export const HOME = {
+  label: { id: 'Creative agency · Social media first', en: 'Creative agency · Social media first' },
+  line1: { id: 'Kami bikin brand', en: 'We make your brand' },
+  line2: { id: 'kamu ramai dibicarakan', en: 'the talk of the feed' },
+  giant: 'creative',
+  sub: {
+    id: 'Pulang Gawe Studio mengelola social media brand kamu dari strategi sampai laporan — plus website, foto, dan iklan dalam satu tim.',
+    en: 'Pulang Gawe Studio runs your brand’s social media from strategy to reporting — plus websites, photos and ads, all in one team.',
+  },
+  statement: {
+    id: 'Kami percaya brand yang konsisten akan diingat. Karena itu kami fokus mengelola social media — dari content plan, desain, video, sampai laporan — supaya kamu bisa fokus menjalankan bisnis.',
+    en: 'We believe consistent brands get remembered. That is why we focus on managing social media — from content plans, design and video to reporting — so you can focus on running your business.',
+  },
+  servicesLabel: { id: 'Apa yang kami kerjakan', en: 'What we do' },
+  workLabel: { id: 'Karya pilihan', en: 'Selected work' },
+  testiLabel: { id: 'Kata klien', en: 'Client words' },
+};
+
+/* ---------------------------- TENTANG ---------------------------- */
+export const ABOUT = {
+  label: { id: 'Tentang kami', en: 'About us' },
+  title: { id: 'Tim kecil, kerja serius, hasil nyata.', en: 'A small team, serious work, real results.' },
+  intro: {
+    id: 'Pulang Gawe Studio adalah creative agency asal Indonesia yang fokus mengelola social media brand.',
+    en: 'Pulang Gawe Studio is an Indonesian creative agency focused on managing brand social media.',
+  },
+  story: {
+    id: 'Kami mulai dari satu hal sederhana: banyak pemilik usaha punya produk bagus, tapi tidak punya waktu untuk mengurus konten. Sekarang kami membantu brand dan personal tampil rapi dan konsisten — lewat social media, website, fotografi, dan iklan digital — dikerjakan oleh satu tim yang saling paham.',
+    en: 'We started with one simple observation: many business owners have great products but no time to manage content. Today we help brands and individuals look polished and consistent — through social media, websites, photography and digital ads — handled by one team that works closely together.',
+  },
+  stats: [
+    { value: 2, suffix: '+', label: { id: 'Tahun pengalaman', en: 'Years of experience' } },
+    { value: 100, suffix: '+', label: { id: 'Klien terlayani', en: 'Clients served' } },
+    { value: 100, suffix: '+', label: { id: 'Projek selesai', en: 'Projects completed' } },
+    { value: 5, suffix: '', label: { id: 'Layanan utama', en: 'Core services' } },
+  ],
+  valuesLabel: { id: 'Cara kami bekerja', en: 'How we work' },
+  values: [
+    { title: { id: 'Satu tim untuk semua', en: 'One team for everything' }, desc: { id: 'Social media, website, foto, dan iklan dikerjakan tim yang sama, jadi gaya brand kamu selalu konsisten.', en: 'Social media, web, photo and ads are handled by the same team, so your brand always looks consistent.' } },
+    { title: { id: 'Fokus ke hasil', en: 'Focused on results' }, desc: { id: 'Setiap bulan ada laporan yang mudah dibaca: apa yang berhasil dan apa yang perlu diperbaiki.', en: 'Every month you get an easy-to-read report: what worked and what to improve.' } },
+    { title: { id: 'Komunikasi cepat', en: 'Fast communication' }, desc: { id: 'Diskusi, revisi, dan update langsung lewat WhatsApp — tanpa ribet.', en: 'Discussions, revisions and updates happen directly on WhatsApp — no hassle.' } },
+  ],
+  processLabel: { id: 'Proses kerja', en: 'Our process' },
+  process: [
+    { title: { id: 'Konsultasi gratis', en: 'Free consultation' }, desc: { id: 'Ceritakan bisnis, target pasar, dan tujuan kamu.', en: 'Tell us about your business, audience and goals.' } },
+    { title: { id: 'Riset & strategi', en: 'Research & strategy' }, desc: { id: 'Kami pelajari kompetitor dan audiens, lalu susun rencana.', en: 'We study competitors and your audience, then build a plan.' } },
+    { title: { id: 'Produksi', en: 'Production' }, desc: { id: 'Konten, desain, website, foto, atau iklan dikerjakan sesuai jadwal.', en: 'Content, design, web, photo or ads are produced on schedule.' } },
+    { title: { id: 'Laporan & evaluasi', en: 'Report & review' }, desc: { id: 'Hasil diukur, dilaporkan, dan diperbaiki bersama.', en: 'Results are measured, reported and improved together.' } },
+  ],
+};
+
+/* ---------------------------- LAYANAN ---------------------------- */
+export const SERVICES_PAGE = {
+  label: { id: 'Layanan', en: 'Services' },
+  title: { id: 'Semua yang brand kamu butuhkan, dalam satu tim.', en: 'Everything your brand needs, in one team.' },
+  intro: { id: 'Fokus utama kami adalah social media. Di sekitarnya, kami siapkan website, foto, dan iklan supaya brand kamu tampil kuat di mana pun.', en: 'Our core focus is social media. Around it, we provide websites, photos and ads so your brand looks strong everywhere.' },
+  includes: { id: 'Yang kamu dapat', en: 'What you get' },
+  main: { id: 'Layanan utama', en: 'Core service' },
+};
+
+export const SERVICES = [
+  {
+    key: 'social',
+    no: '01',
+    featured: true,
+    title: { id: 'Social Media Management', en: 'Social Media Management' },
+    short: { id: 'Akun brand dikelola penuh, konsisten, dan terus tumbuh.', en: 'Your brand account, fully managed, consistent and growing.' },
+    desc: { id: 'Akun brand kamu kami kelola penuh — dari riset dan content plan sampai posting dan laporan — supaya kamu tinggal fokus jualan.', en: 'We fully manage your brand account — from research and content planning to posting and reporting — so you can focus on selling.' },
+    points: {
+      id: ['Riset & content plan bulanan', 'Desain feed, carousel & story', 'Editing video Reels / TikTok', 'Copywriting & caption', 'Penjadwalan & posting', 'Laporan insight bulanan'],
+      en: ['Monthly research & content plan', 'Feed, carousel & story design', 'Reels / TikTok video editing', 'Copywriting & captions', 'Scheduling & posting', 'Monthly insight report'],
+    },
+  },
+  {
+    key: 'web',
+    no: '02',
+    title: { id: 'Website Development', en: 'Website Development' },
+    short: { id: 'Website cepat, rapi di HP, dan mudah ditemukan.', en: 'Fast websites that look great on mobile and get found.' },
+    desc: { id: 'Company profile, landing page, sampai toko online yang cepat, responsif di HP, dan siap ditemukan di Google.', en: 'Company profiles, landing pages and online stores that are fast, mobile-friendly and ready to be found on Google.' },
+    points: {
+      id: ['Desain custom sesuai brand', 'Responsif di semua perangkat', 'SEO dasar', 'Integrasi WhatsApp & sosial media'],
+      en: ['Custom design for your brand', 'Responsive on every device', 'Basic SEO', 'WhatsApp & social integration'],
+    },
+  },
+  {
+    key: 'wedding',
+    no: '03',
+    title: { id: 'Wedding Photography', en: 'Wedding Photography' },
+    short: { id: 'Hari bahagia kamu, diabadikan dengan hangat.', en: 'Your big day, captured warmly.' },
+    desc: { id: 'Mengabadikan hari bahagia kamu dengan gaya yang hangat dan natural, dari lamaran sampai resepsi.', en: 'Capturing your big day in a warm, natural style — from engagement to reception.' },
+    points: {
+      id: ['Prewedding & lamaran', 'Dokumentasi akad & resepsi', 'Editing warna', 'Album & file digital'],
+      en: ['Pre-wedding & engagement', 'Ceremony & reception coverage', 'Color grading', 'Album & digital files'],
+    },
+  },
+  {
+    key: 'product',
+    no: '04',
+    title: { id: 'Product Photography', en: 'Product Photography' },
+    short: { id: 'Foto produk yang bikin orang berhenti scroll.', en: 'Product photos that stop the scroll.' },
+    desc: { id: 'Foto produk untuk katalog, marketplace, dan konten social media — rapi, terang, dan siap upload.', en: 'Product photos for catalogs, marketplaces and social content — clean, bright and ready to upload.' },
+    points: {
+      id: ['Foto katalog & marketplace', 'Konsep lifestyle / flat lay', 'Retouch siap upload'],
+      en: ['Catalog & marketplace shots', 'Lifestyle / flat lay concepts', 'Upload-ready retouching'],
+    },
+  },
+  {
+    key: 'ads',
+    no: '05',
+    title: { id: 'Digital Ads Marketing', en: 'Digital Ads Marketing' },
+    short: { id: 'Iklan tepat sasaran, budget jadi penjualan.', en: 'Targeted ads that turn budget into sales.' },
+    desc: { id: 'Iklan berbayar yang tepat sasaran supaya budget kamu jadi penjualan, bukan cuma likes.', en: 'Targeted paid ads so your budget turns into sales, not just likes.' },
+    points: {
+      id: ['Meta Ads (Instagram & Facebook)', 'TikTok Ads & Google Ads', 'Riset audiens & A/B testing', 'Laporan hasil iklan'],
+      en: ['Meta Ads (Instagram & Facebook)', 'TikTok Ads & Google Ads', 'Audience research & A/B testing', 'Ad performance report'],
+    },
+  },
+];
+
+/* ---------------------------- PORTOFOLIO ---------------------------- */
+export const WORK_PAGE = {
+  label: { id: 'Portofolio', en: 'Work' },
+  title: { id: 'Beberapa karya pilihan kami.', en: 'Some of our selected work.' },
+  intro: { id: 'Karya lengkap dan terbaru selalu kami unggah di Instagram.', en: 'Our full and latest work is always on Instagram.' },
+  all: { id: 'Semua', en: 'All' },
+  more: { id: 'Lihat lebih banyak di Instagram', en: 'See more on Instagram' },
+};
+
+export const PROJECTS = [
+  { title: 'Social Media Design', tag: 'Social Media', img: IMG + 'ss1.png', desc: { id: 'Feed rapi, sepaket dengan content plan untuk Feeds, Story & Reels.', en: 'A tidy feed, bundled with a content plan for Feeds, Stories & Reels.' } },
+  { title: 'Video Editing', tag: 'Video', img: IMG + 'ss2.png', desc: { id: 'Video kreatif untuk Reels & TikTok.', en: 'Creative video edits for Reels & TikTok.' } },
+  { title: 'Logo Design', tag: 'Branding', img: IMG + 'ss3.png', desc: { id: 'Logo profesional, berkarakter, dan efektif.', en: 'Professional, distinctive and effective logos.' } },
+  { title: 'Motion Graphics', tag: 'Motion', img: IMG + 'ss4.png', desc: { id: 'Grafis & animasi untuk peluncuran produk.', en: 'Graphics & animation for product launches.' } },
+];
+
+/* ---------------------------- HARGA ----------------------------
+   CONTOH HARGA — silakan ganti angka & isi paket sesuai harga asli kamu.
+   price: angka dalam Rupiah. unit: keterangan di belakang harga.          */
+export const PRICING_PAGE = {
+  label: { id: 'Harga', en: 'Pricing' },
+  title: { id: 'Pilih paket sesuai kebutuhan.', en: 'Pick the plan that fits.' },
+  intro: { id: 'Harga transparan, isi paket jelas. Semua paket bisa disesuaikan — tanya saja.', en: 'Clear prices, clear deliverables. Every plan can be customized — just ask.' },
+  from: { id: 'Mulai', en: 'From' },
+  popular: { id: 'Paling laris', en: 'Most popular' },
+  choose: { id: 'Pilih paket ini', en: 'Choose this plan' },
+  customTitle: { id: 'Butuh paket custom atau gabungan layanan?', en: 'Need a custom plan or a service bundle?' },
+  customSub: { id: 'Ceritakan kebutuhanmu, kami buatkan penawaran khusus.', en: 'Tell us what you need and we will prepare a tailored quote.' },
+  notesTitle: { id: 'Catatan', en: 'Notes' },
+};
+
+export const PRICING = {
+  social: {
+    note: { id: 'Kontrak minimal 1 bulan. Harga belum termasuk biaya iklan dan talent/model.', en: 'Minimum 1-month contract. Prices exclude ad spend and talent/models.' },
+    tiers: [
+      { name: 'Starter', price: 1500000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk usaha yang baru mulai rapi di Instagram.', en: 'For businesses just getting started on Instagram.' }, features: { id: ['12 konten feed / bulan', '4 video Reels', 'Content plan bulanan', 'Caption & hashtag', '1x revisi per konten', 'Laporan bulanan'], en: ['12 feed posts / month', '4 Reels videos', 'Monthly content plan', 'Captions & hashtags', '1 revision per post', 'Monthly report'] } },
+      { name: 'Growth', price: 3000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk brand yang ingin tumbuh konsisten.', en: 'For brands that want consistent growth.' }, features: { id: ['20 konten feed / bulan', '8 video Reels / TikTok', 'Story harian', 'Riset kompetitor', 'Penjadwalan & posting', '2x revisi per konten', 'Laporan insight bulanan'], en: ['20 feed posts / month', '8 Reels / TikTok videos', 'Daily stories', 'Competitor research', 'Scheduling & posting', '2 revisions per post', 'Monthly insight report'] } },
+      { name: 'Pro', price: 5500000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk brand yang butuh tim konten penuh.', en: 'For brands that need a full content team.' }, features: { id: ['30 konten feed / bulan', '12 video Reels / TikTok', 'Instagram + TikTok', 'Admin balas komentar & DM', '1x sesi foto produk / bulan', 'Revisi lebih fleksibel', 'Meeting evaluasi bulanan'], en: ['30 feed posts / month', '12 Reels / TikTok videos', 'Instagram + TikTok', 'Comment & DM handling', '1 product photo session / month', 'More flexible revisions', 'Monthly review meeting'] } },
+    ],
+  },
+  web: {
+    note: { id: 'Harga sudah termasuk domain .com dan hosting tahun pertama.', en: 'Prices include a .com domain and first-year hosting.' },
+    tiers: [
+      { name: 'Landing Page', price: 2500000, unit: { id: 'sekali bayar', en: 'one-time' }, desc: { id: 'Satu halaman untuk promosi produk atau jasa.', en: 'A single page to promote a product or service.' }, features: { id: ['1 halaman responsif', 'Tombol WhatsApp', 'SEO dasar', '2x revisi', 'Selesai ± 7 hari kerja'], en: ['1 responsive page', 'WhatsApp button', 'Basic SEO', '2 revisions', 'Ready in ± 7 working days'] } },
+      { name: 'Company Profile', price: 4500000, popular: true, unit: { id: 'sekali bayar', en: 'one-time' }, desc: { id: 'Website lengkap untuk profil usaha.', en: 'A complete website for your business profile.' }, features: { id: ['Hingga 6 halaman', 'Desain custom sesuai brand', 'Form kontak & WhatsApp', 'SEO dasar & Google Maps', '3x revisi', 'Selesai ± 14 hari kerja'], en: ['Up to 6 pages', 'Custom brand design', 'Contact form & WhatsApp', 'Basic SEO & Google Maps', '3 revisions', 'Ready in ± 14 working days'] } },
+      { name: 'Toko Online', price: 8000000, unit: { id: 'sekali bayar', en: 'one-time' }, desc: { id: 'Jualan langsung dari website sendiri.', en: 'Sell directly from your own website.' }, features: { id: ['Katalog produk', 'Keranjang & checkout', 'Integrasi pembayaran', 'Panel admin', 'Pelatihan penggunaan', 'Selesai ± 21 hari kerja'], en: ['Product catalog', 'Cart & checkout', 'Payment integration', 'Admin panel', 'Usage training', 'Ready in ± 21 working days'] } },
+    ],
+  },
+  wedding: {
+    note: { id: 'Area Jabodetabek. Di luar area dikenakan biaya transport.', en: 'Greater Jakarta area. Travel fees apply outside the area.' },
+    tiers: [
+      { name: 'Lamaran', price: 2000000, unit: { id: '/ acara', en: '/ event' }, desc: { id: 'Dokumentasi acara lamaran atau intimate.', en: 'Coverage for engagements or intimate events.' }, features: { id: ['1 fotografer', 'Hingga 4 jam', '100+ foto edit', 'File digital (Google Drive)'], en: ['1 photographer', 'Up to 4 hours', '100+ edited photos', 'Digital files (Google Drive)'] } },
+      { name: 'Akad / Resepsi', price: 3500000, popular: true, unit: { id: '/ acara', en: '/ event' }, desc: { id: 'Untuk akad atau resepsi dalam satu hari.', en: 'For a ceremony or reception in one day.' }, features: { id: ['2 fotografer', 'Hingga 8 jam', '250+ foto edit', 'Video highlight 1 menit', 'File digital'], en: ['2 photographers', 'Up to 8 hours', '250+ edited photos', '1-minute highlight video', 'Digital files'] } },
+      { name: 'Full Wedding', price: 6500000, unit: { id: '/ paket', en: '/ package' }, desc: { id: 'Prewedding sampai resepsi, lengkap.', en: 'Pre-wedding through reception, complete.' }, features: { id: ['Sesi prewedding', 'Akad & resepsi', '2 fotografer + 1 videografer', '400+ foto edit', 'Video cinematic 3–5 menit', 'Album cetak 20 halaman'], en: ['Pre-wedding session', 'Ceremony & reception', '2 photographers + 1 videographer', '400+ edited photos', '3–5 min cinematic video', '20-page printed album'] } },
+    ],
+  },
+  product: {
+    note: { id: 'Produk dikirim ke studio kami atau sesi di lokasi kamu (biaya transport terpisah).', en: 'Send products to our studio or book an on-site session (travel fee separate).' },
+    tiers: [
+      { name: 'Basic', price: 750000, unit: { id: '/ 10 foto', en: '/ 10 photos' }, desc: { id: 'Foto katalog latar polos.', en: 'Plain-background catalog shots.' }, features: { id: ['10 foto edit', 'Latar putih / polos', 'Siap marketplace', 'Selesai ± 3 hari'], en: ['10 edited photos', 'White / plain background', 'Marketplace-ready', 'Ready in ± 3 days'] } },
+      { name: 'Standard', price: 1500000, popular: true, unit: { id: '/ 25 foto', en: '/ 25 photos' }, desc: { id: 'Katalog + konsep untuk social media.', en: 'Catalog plus social media concepts.' }, features: { id: ['25 foto edit', 'Latar polos + lifestyle', 'Properti styling dasar', 'Siap feed Instagram', 'Selesai ± 5 hari'], en: ['25 edited photos', 'Plain + lifestyle shots', 'Basic styling props', 'Instagram-feed ready', 'Ready in ± 5 days'] } },
+      { name: 'Premium', price: 2750000, unit: { id: '/ 50 foto', en: '/ 50 photos' }, desc: { id: 'Untuk launching atau katalog besar.', en: 'For launches or large catalogs.' }, features: { id: ['50 foto edit', 'Konsep kreatif custom', 'Model tangan / flat lay', '3 video pendek produk', 'Selesai ± 7 hari'], en: ['50 edited photos', 'Custom creative concept', 'Hand model / flat lay', '3 short product videos', 'Ready in ± 7 days'] } },
+    ],
+  },
+  ads: {
+    note: { id: 'Harga adalah biaya jasa pengelolaan, belum termasuk budget iklan yang dibayar ke platform.', en: 'Prices are management fees and exclude the ad budget paid to the platform.' },
+    tiers: [
+      { name: 'Starter Ads', price: 1000000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Satu platform, satu tujuan.', en: 'One platform, one goal.' }, features: { id: ['1 platform (Meta / TikTok)', '2 campaign aktif', 'Riset audiens', 'Laporan bulanan'], en: ['1 platform (Meta / TikTok)', '2 active campaigns', 'Audience research', 'Monthly report'] } },
+      { name: 'Growth Ads', price: 2000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk mengejar penjualan rutin.', en: 'For steady sales growth.' }, features: { id: ['2 platform', 'Hingga 5 campaign', 'Desain materi iklan', 'A/B testing', 'Laporan 2 mingguan'], en: ['2 platforms', 'Up to 5 campaigns', 'Ad creative design', 'A/B testing', 'Bi-weekly report'] } },
+      { name: 'Scale Ads', price: 3500000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk budget iklan besar.', en: 'For larger ad budgets.' }, features: { id: ['Meta, TikTok & Google', 'Campaign tanpa batas', 'Video iklan', 'Retargeting & pixel', 'Laporan mingguan'], en: ['Meta, TikTok & Google', 'Unlimited campaigns', 'Video ads', 'Retargeting & pixel', 'Weekly report'] } },
+    ],
+  },
+};
+
+/* ---------------------------- TESTIMONI ---------------------------- */
+export const TESTIMONIALS = [
+  { quote: { id: 'Untuk social media saya menjadi rapih, design product oke, design sesuai dengan trend sekarang dan untuk logo kreatif.', en: 'My social media became tidy, the product design is great, it follows current trends, and the logo is creative.' }, name: 'Fadil', role: 'CEO of Polance' },
+  { quote: { id: 'Pengerjaan rapih sesuai dengan ekspektasi saya.', en: 'Neat work that matched my expectations.' }, name: 'Farhan', role: 'Owner of SP Management' },
+  { quote: { id: 'Editing videonya so far rapih, kreatif, sesuai dengan apa yang saya inginkan.', en: 'The video editing has been neat and creative, exactly what I wanted.' }, name: 'Natya Shina', role: 'Influencer' },
+];
+
+/* ---------------------------- FAQ ---------------------------- */
+export const FAQ_PAGE = {
+  label: { id: 'FAQ', en: 'FAQ' },
+  title: { id: 'Pertanyaan yang sering ditanyakan.', en: 'Frequently asked questions.' },
+  intro: { id: 'Belum ketemu jawabannya? Tanya langsung di WhatsApp.', en: 'Can’t find your answer? Ask us on WhatsApp.' },
+};
+
+export const FAQ = [
+  { q: { id: 'Apa saja yang termasuk dalam Social Media Management?', en: 'What is included in Social Media Management?' }, a: { id: 'Riset dan content plan bulanan, desain feed/carousel/story, editing video Reels atau TikTok, caption, penjadwalan posting, sampai laporan insight bulanan. Detail jumlah konten ada di halaman Harga.', en: 'Monthly research and content plan, feed/carousel/story design, Reels or TikTok editing, captions, scheduling and a monthly insight report. Content quantities are listed on the Pricing page.' } },
+  { q: { id: 'Bagaimana sistem pembayarannya?', en: 'How does payment work?' }, a: { id: 'Untuk layanan bulanan, pembayaran di awal bulan. Untuk projek seperti website dan fotografi, DP 50% di awal dan pelunasan saat hasil diserahkan.', en: 'Monthly services are paid at the start of each month. For projects like websites and photography, 50% is paid upfront and the rest on delivery.' } },
+  { q: { id: 'Apakah bisa ambil satu layanan saja?', en: 'Can I take just one service?' }, a: { id: 'Bisa. Semua layanan bisa diambil terpisah, atau digabung supaya lebih hemat dan hasilnya lebih konsisten.', en: 'Yes. Every service can be taken on its own, or bundled for better value and consistency.' } },
+  { q: { id: 'Berapa lama sampai hasilnya terlihat?', en: 'How soon will I see results?' }, a: { id: 'Website dan foto selesai sesuai jadwal di paket. Untuk social media dan iklan, perkembangan biasanya terlihat setelah konten berjalan konsisten beberapa minggu, dan kami pantau lewat laporan.', en: 'Websites and photos are delivered on the schedule in your plan. For social media and ads, progress usually shows after a few weeks of consistent content, tracked in our reports.' } },
+  { q: { id: 'Bagaimana cara memulai?', en: 'How do I get started?' }, a: { id: 'Hubungi kami lewat WhatsApp atau isi form di halaman Kontak. Kami jadwalkan konsultasi gratis, lalu kirim penawaran. Setelah disetujui, tim langsung mulai.', en: 'Message us on WhatsApp or fill in the form on the Contact page. We will schedule a free consultation and send a proposal. Once approved, the team starts right away.' } },
+];
+
+/* ---------------------------- KONTAK ---------------------------- */
+export const CONTACT_PAGE = {
+  label: { id: 'Kontak', en: 'Contact' },
+  title: { id: 'Ceritakan brand kamu.', en: 'Tell us about your brand.' },
+  intro: { id: 'Isi form singkat ini — pesannya langsung terkirim ke WhatsApp kami.', en: 'Fill in this short form — it goes straight to our WhatsApp.' },
+  name: { id: 'Nama kamu', en: 'Your name' },
+  business: { id: 'Nama usaha / brand', en: 'Business / brand name' },
+  service: { id: 'Layanan yang dibutuhkan', en: 'Service needed' },
+  message: { id: 'Ceritakan kebutuhanmu', en: 'Tell us what you need' },
+  send: { id: 'Kirim via WhatsApp', en: 'Send via WhatsApp' },
+  other: { id: 'Belum tahu / lainnya', en: 'Not sure / other' },
+  direct: { id: 'Atau hubungi langsung', en: 'Or reach us directly' },
+};
+
+/* ---------------------------- GALERI HERO (Circular Carousel) ---------------------------- */
+export const HERO_GALLERY = [
+  { src: IMG + 'orang%20berempat.png', alt: 'Tim Pulang Gawe Studio', title: 'Tim Pulang Gawe', subtitle: 'Studio' },
+  { src: IMG + 'ss1.png', alt: 'Desain social media', title: 'Social Media Design' },
+  { src: IMG + 'ss2.png', alt: 'Editing video', title: 'Video Editing' },
+  { src: IMG + 'ss3.png', alt: 'Desain logo', title: 'Logo Design' },
+  { src: IMG + 'ss4.png', alt: 'Motion graphics', title: 'Motion Graphics' },
+];
