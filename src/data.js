@@ -302,3 +302,28 @@ export const HERO_GALLERY = [
   { src: IMG + 'ss3.png', alt: 'Desain logo', title: 'Logo Design' },
   { src: IMG + 'ss4.png', alt: 'Motion graphics', title: 'Motion Graphics' },
 ];
+
+/* ---------------------------- STUDI KASUS (Beranda) ----------------------------
+   Angka diambil dari Instagram @skymoon_apartemen per 28 Nov 2026.
+   Video & poster ada di public/skymoon/ (dari konten yang kami produksi).          */
+export const CASE = {
+  chapter: 'CH·01',
+  client: 'SKYMOON × PULANG GAWE',
+  onAir: { id: 'TAYANG · OKT–NOV 2026', en: 'ON AIR · OCT–NOV 2026' },
+  title: 'Skymoon Apartemen',
+  desc: {
+    id: 'Apartemen sewaan harian di BSD, Tangerang. Kami pegang konten Instagram-nya — dan dua video tembus hampir 400 ribu views dari akun dengan 709 followers.',
+    en: 'A daily-rental apartment in BSD, Tangerang. We run its Instagram content — and two videos reached almost 400K views from an account with 709 followers.',
+  },
+  link: 'https://www.instagram.com/skymoon_apartemen/reels/',
+  handle: '@skymoon_apartemen',
+  frames: [
+    { type: 'stat', big: '885K+', lines: [{ id: 'TOTAL VIEWS', en: 'TOTAL VIEWS' }, { id: '44 REELS · OKT–NOV', en: '44 REELS · OCT–NOV' }] },
+    { type: 'video', rank: '#1', views: '389K', poster: './skymoon/top-1.jpg', href: 'https://www.instagram.com/reel/De0-lzmSM4p/' },
+    { type: 'stat', label: { id: 'VIDEO TERATAS', en: 'TOP VIDEO' }, big: '389K', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '24K LIKES · 89 KOMENTAR', en: '24K LIKES · 89 COMMENTS' }] },
+    { type: 'video', rank: '#2', views: '377K', poster: './skymoon/top-2.jpg', href: 'https://www.instagram.com/reel/DfIT8dtyDx6/' },
+    { type: 'stat', label: { id: 'VIDEO KEDUA', en: 'RUNNER-UP' }, big: '377K', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '32K LIKES · 50 KOMENTAR', en: '32K LIKES · 50 COMMENTS' }] },
+    { type: 'video', rank: '#3', views: '76K', poster: './skymoon/poster-top3.jpg', clip: './skymoon/clip-top3.mp4', href: 'https://www.instagram.com/reel/DgL62CTpAAN/' },
+    { type: 'stat', big: '56K+', lines: [{ id: 'LIKES DARI 2 VIDEO', en: 'LIKES FROM 2 VIDEOS' }, { id: 'DARI 709 FOLLOWERS', en: 'FROM 709 FOLLOWERS' }] },
+  ],
+};

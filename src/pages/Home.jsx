@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { HERO_GALLERY, HOME, SERVICES, SERVICES_PAGE, PROJECTS, TESTIMONIALS, UI, wa } from '../data';
+import { CASE, HERO_GALLERY, HOME, SERVICES, SERVICES_PAGE, PROJECTS, TESTIMONIALS, UI, wa } from '../data';
 import { useLang, Link, Parallax, Scene } from '../lib';
 import { SplitText, ScrollReveal } from '../components/TextAnimations';
 import StepScroll from '../components/StepScroll';
@@ -7,6 +7,7 @@ import CircularGallery from '../components/CircularGallery';
 import CircularCarousel from '../components/CircularCarousel';
 import { GiantText, Sunburst, CircleLink, RotatingBadge } from '../components/Crafto';
 import TextLoop from '../components/TextLoop';
+import CaseFilm from '../components/CaseFilm';
 import { Magnet } from '../components/Interactive';
 import { Eyebrow, CtaBand } from '../sections/Layout';
 import { Arrow, Spark } from '../components/Icons';
@@ -145,6 +146,9 @@ export default function Home({ ready }) {
         <CircularGallery items={PROJECTS.map((p) => ({ img: p.img, title: p.title, text: t(p.desc) }))} />
       </Scene>
 
+      {/* ---------- STUDI KASUS: SKYMOON ---------- */}
+      <CaseFilm data={CASE} />
+
       {/* ---------- 5. TESTIMONI ---------- */}
       <HomeTesti />
 
@@ -165,7 +169,7 @@ function HomeTesti() {
   return (
     <Scene className="section home-testi">
       <div className="container">
-        <Eyebrow no="03">{t(HOME.testiLabel)}</Eyebrow>
+        <Eyebrow no="04">{t(HOME.testiLabel)}</Eyebrow>
         <div className="ht-body" key={i}>
           <SplitText as="blockquote" text={`“${t(q.quote)}”`} splitBy="words" stagger={35} immediate className="ht-quote" />
           <div className="ht-who"><strong>{q.name}</strong> <span>— {q.role}</span></div>
