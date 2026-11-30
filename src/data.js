@@ -220,11 +220,14 @@ export const PRICING_PAGE = {
   customTitle: { id: 'Butuh paket custom atau gabungan layanan?', en: 'Need a custom plan or a service bundle?' },
   customSub: { id: 'Ceritakan kebutuhanmu, kami buatkan penawaran khusus.', en: 'Tell us what you need and we will prepare a tailored quote.' },
   notesTitle: { id: 'Catatan', en: 'Notes' },
+  offerTag: { id: 'Penawaran', en: 'Offer' },
+  offerAsk: { id: 'Tanya harganya', en: 'Ask for the price' },
 };
 
 export const PRICING = {
   social: {
     note: { id: 'Kontrak minimal 1 bulan. Harga belum termasuk biaya iklan dan talent/model. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Minimum 1-month contract. Prices exclude ad spend and talent/models. Packages can also be tailored to your needs.' },
+    offer: { id: 'Ambil kontrak 3 bulan atau lebih, dapatkan harga spesial yang lebih hemat.', en: 'Sign up for 3 months or more and get a special, lower price.' },
     tiers: [
       { name: 'Starter', price: 1500000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk usaha yang baru mulai rapi di Instagram.', en: 'For businesses just getting started on Instagram.' }, features: { id: ['8 konten feed / bulan', '4 video Reels', 'Content plan bulanan', 'Caption & hashtag', '1x revisi per konten', 'Laporan bulanan'], en: ['8 feed posts / month', '4 Reels videos', 'Monthly content plan', 'Captions & hashtags', '1 revision per post', 'Monthly report'] } },
       { name: 'Growth', price: 3000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk brand yang ingin tumbuh konsisten.', en: 'For brands that want consistent growth.' }, features: { id: ['12 konten feed / bulan', '8 video Reels / TikTok', '1x sesi foto + 50+ foto edit', 'Story harian', 'Riset kompetitor', 'Penjadwalan & posting', '2x revisi per konten', 'Laporan insight bulanan'], en: ['12 feed posts / month', '8 Reels / TikTok videos', '1 photo session + 50+ edited photos', 'Daily stories', 'Competitor research', 'Scheduling & posting', '2 revisions per post', 'Monthly insight report'] } },
@@ -257,6 +260,7 @@ export const PRICING = {
   },
   ads: {
     note: { id: 'Harga adalah biaya jasa pengelolaan, belum termasuk budget iklan yang dibayar ke platform. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Prices are management fees and exclude the ad budget paid to the platform. Packages can also be tailored to your needs.' },
+    offer: { id: 'Ambil kontrak 3 bulan atau lebih, dapatkan harga spesial yang lebih hemat.', en: 'Sign up for 3 months or more and get a special, lower price.' },
     tiers: [
       { name: 'Starter Ads', price: 1000000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Satu platform, satu tujuan.', en: 'One platform, one goal.' }, features: { id: ['1 platform (Meta / TikTok)', '2 campaign aktif', 'Riset audiens', 'Laporan bulanan'], en: ['1 platform (Meta / TikTok)', '2 active campaigns', 'Audience research', 'Monthly report'] } },
       { name: 'Growth Ads', price: 2000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk mengejar penjualan rutin.', en: 'For steady sales growth.' }, features: { id: ['2 platform', 'Hingga 5 campaign', 'Desain materi iklan', 'A/B testing', 'Laporan 2 mingguan'], en: ['2 platforms', 'Up to 5 campaigns', 'Ad creative design', 'A/B testing', 'Bi-weekly report'] } },

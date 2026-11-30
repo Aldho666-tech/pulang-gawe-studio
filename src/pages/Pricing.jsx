@@ -77,6 +77,16 @@ export default function Pricing({ param }) {
             <strong>{t(PRICING_PAGE.notesTitle)}:</strong> {t(data.note)}
           </FadeContent>
 
+          {data.offer && (
+            <FadeContent className="pricing-offer" key={key + 'o'} delay={120}>
+              <span className="pricing-offer-tag">{t(PRICING_PAGE.offerTag)}</span>
+              <span className="pricing-offer-text">{t(data.offer)}</span>
+              <a href={wa(`Halo Pulang Gawe Studio, saya mau tanya harga kontrak panjang untuk ${SERVICES.find((s) => s.key === key)?.title.id || ''}.`)} target="_blank" rel="noreferrer" className="pricing-offer-link">
+                {t(PRICING_PAGE.offerAsk)} →
+              </a>
+            </FadeContent>
+          )}
+
           <FadeContent className="custom-plan">
             <div>
               <h3>{t(PRICING_PAGE.customTitle)}</h3>

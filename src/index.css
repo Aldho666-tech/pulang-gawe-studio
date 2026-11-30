@@ -436,6 +436,11 @@ a:hover .tilted-inner img { filter: none; }
 .plan-btn--yellow:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .pricing-note { margin-top: 30px; text-align: center; color: var(--text); font-size: .9rem; }
 .pricing-note strong { color: var(--dark); }
+.pricing-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 10px 12px 10px 10px; border-radius: 99px; background: #fff8cc; border: 1px solid rgba(251,213,3,.6); font-size: .9rem; color: var(--dark); text-align: center; }
+.pricing-offer-tag { padding: 4px 10px; border-radius: 99px; background: var(--yellow); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pricing-offer-text { font-weight: 500; }
+.pricing-offer-link { font-weight: 600; border-bottom: 1.5px solid var(--dark); line-height: 1.3; }
+@media (max-width: 640px) { .pricing-offer { border-radius: 18px; padding: 14px 16px; } }
 .custom-plan { margin-top: 70px; display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; padding: 40px 44px; border-radius: 20px; background: var(--yellow); }
 .custom-plan h3 { font-weight: 600; font-size: clamp(1.3rem, 2.2vw, 1.8rem); letter-spacing: -.03em; }
 .custom-plan p { margin-top: 4px; color: rgba(17,17,17,.7); }
