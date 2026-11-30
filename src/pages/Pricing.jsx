@@ -31,7 +31,7 @@ export default function Pricing({ param }) {
             <div className="ptabs" ref={tabsRef} role="tablist">
               {pill && <span className="ptab-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" />}
               {SERVICES.map((s) => (
-                <a key={s.key} href={`#/pricing/${s.key}`} role="tab" aria-selected={key === s.key} className={`ptab ${key === s.key ? 'is-active' : ''}`}>
+                <a key={s.key} href={`/pricing/${s.key}`} role="tab" aria-selected={key === s.key} className={`ptab ${key === s.key ? 'is-active' : ''}`}>
                   {t(s.title)}
                 </a>
               ))}

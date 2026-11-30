@@ -47,9 +47,9 @@ main, footer, section { position: relative; }
 .center-link { display: flex; justify-content: center; margin-top: 70px; }
 
 /* ---------- Grid lines ---------- */
-.gridlines { position: fixed; inset: 0; z-index: 60; pointer-events: none; mix-blend-mode: multiply; }
+.gridlines { position: fixed; inset: 0; z-index: 60; pointer-events: none; contain: strict; }
 .gridlines-inner { width: min(100% - 48px, var(--container)); height: 100%; margin-inline: auto; display: flex; justify-content: space-between; }
-.gridlines-inner span { width: 1px; height: 100%; background: var(--line); }
+.gridlines-inner span { width: 1px; height: 100%; background: rgba(0,0,0,.063); }
 
 /* ---------- Page transition ---------- */
 .page { animation: pageIn 0.9s var(--ease) both; }
@@ -403,7 +403,7 @@ a:hover .tilted-inner img { filter: none; }
 .work-tag { flex: none; font-size: .72rem; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: var(--soft); }
 
 /* ---------- Pricing ---------- */
-.ptabs-wrap { display: flex; justify-content: center; margin-bottom: 56px; overflow-x: auto; scrollbar-width: none; }
+.ptabs-wrap { display: flex; justify-content: safe center; margin-bottom: 56px; overflow-x: auto; scrollbar-width: none; }
 .ptabs-wrap::-webkit-scrollbar { display: none; }
 .ptabs { position: relative; display: inline-flex; padding: 6px; border-radius: 99px; background: var(--soft); }
 .ptab { position: relative; z-index: 1; padding: 10px 20px; border-radius: 99px; font-size: .88rem; font-weight: 600; white-space: nowrap; transition: color .35s; }
@@ -611,7 +611,7 @@ a:hover .tilted-inner img { filter: none; }
 .hero .hero-inner { position: relative; z-index: 2; min-height: calc(100svh - clamp(110px, 15vh, 160px)); justify-content: center; padding-bottom: 4vh; }
 .hero .hero-inner::before { content: ''; position: absolute; left: 50%; top: 46%; width: min(1100px, 96vw); height: 62%; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(255,255,255,.92) 40%, rgba(255,255,255,.6) 70%, rgba(255,255,255,0)); }
 .hero .dot { z-index: 3; }
-@media (max-width: 640px) { .hero .hero-inner::before { height: 105%; } }
+@media (max-width: 640px) { .hero .hero-inner::before { height: 105%; } .hero-cc { top: -9svh; } }
 
 /* =====================================================================
    NAVBAR MINIMALIS (atas): satu bar tipis gelap, tanpa efek berlebihan
@@ -798,4 +798,19 @@ a:hover .tilted-inner img { filter: none; }
   .cs-stat-big { font-size: 2rem; }
   .cs-card--stat { padding: 16px 14px; }
   .cs-stat-label { top: 14px; left: 14px; font-size: .58rem; }
+}
+
+/* Isi teks dasar untuk mesin pencari, tampil sekejap sebelum website selesai dimuat */
+.seo-fallback { position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 8vw; background: #111; color: #777; font-size: .9rem; line-height: 1.6; }
+.seo-fallback h1 { color: #fff; font-size: 1.6rem; letter-spacing: -.02em; }
+.seo-fallback ul { margin: 0; padding-left: 1.1em; }
+.seo-fallback a { color: #777; }
+@media (max-width: 380px) {
+  .hero .eyebrow { font-size: .68rem; letter-spacing: .05em; gap: 8px; white-space: nowrap; }
+  .hero .eyebrow::before { width: 16px; }
+}
+/* HP: jarak aman supaya angka besar & kata raksasa tidak tertimpa konten berikutnya */
+@media (max-width: 900px) {
+  .step-panel-no { margin-bottom: 28px; }
+  .page-head-giant { margin-bottom: 0; }
 }

@@ -54,3 +54,25 @@ src/
   sections/Layout.jsx← Header, Footer, PageHeader, CTA, Preloader
   components/        ← animasi (TextAnimations, Fx, Interactive, Crafto, Backgrounds)
 ```
+
+## SEO (supaya mudah ditemukan di Google)
+
+- **Domain:** buka `src/seo.js`, ganti `SITE_URL` dengan domain asli kamu (mis. `https://pulanggawe.com`).
+  (Sudah diisi: https://pulanggawecreativestudio.com)
+- **Judul & deskripsi tiap halaman** juga ada di `src/seo.js` — ubah di sana kalau mau ganti kata kunci.
+- Saat `bun run build`, `scripts/prerender.mjs` otomatis membuat halaman HTML per alamat
+  (`/about`, `/pricing/wedding`, …), `sitemap.xml`, dan `robots.txt`.
+- **Setelah online:**
+  1. Daftarkan website di Google Search Console (https://search.google.com/search-console),
+     pilih "URL prefix", verifikasi dengan meta tag (tempel di `index.html`, sudah ada tempatnya).
+  2. Kirim sitemap: `https://domainkamu.com/sitemap.xml`.
+  3. Buat / klaim **Google Business Profile** (https://business.google.com) dengan nama
+     "Pulang Gawe Studio" — ini yang paling berpengaruh untuk pencarian lokal seperti
+     "jasa kelola instagram tangerang".
+  4. Pasang link website di bio Instagram & TikTok.
+
+## Gambar ringan di HP
+
+Gambar dari website lama diperkecil & diubah ke WebP otomatis oleh Vercel
+(pengaturan `images` di `vercel.json`, fungsi `pic()` di `src/data.js`).
+Saat dibuka di localhost memakai gambar asli.

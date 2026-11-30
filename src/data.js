@@ -7,16 +7,22 @@
 // Kalau gambar sudah dipindah ke folder /public, ganti jadi: const IMG = './';
 export const IMG = 'https://pgstudio.netlify.app/';
 
+// Gambar diperkecil & diubah ke WebP otomatis oleh Vercel (lihat "images" di vercel.json),
+// supaya ringan di HP. Saat dibuka di komputer sendiri (localhost) memakai file asli.
+// Lebar yang boleh dipakai: 384, 640, 828, 1200.
+const LOCAL = typeof window === 'undefined' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(window.location.hostname) || window.location.protocol === 'file:';
+export const pic = (src, w) => (LOCAL || !src.startsWith('http') ? src : `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=75`);
+
 
 export const BRAND = {
   name: 'Pulang Gawe Studio',
   // Logo dari file kamu (ada di folder public/)
-  logo: './logo-dark.png', // teks gelap, untuk latar putih
-  logoLight: './logo-light.png', // teks putih, untuk latar gelap
-  mark: './logo-mark.png', // ikon PG saja
-  markLight: './logo-mark-light.png', // ikon PG untuk latar gelap (animasi loading)
-  textLight: './logo-text-light.png', // tulisan logo untuk latar gelap (animasi loading)
-  team: IMG + 'orang berempat.png',
+  logo: '/logo-dark.png', // teks gelap, untuk latar putih
+  logoLight: '/logo-light.png', // teks putih, untuk latar gelap
+  mark: '/logo-mark.png', // ikon PG saja
+  markLight: '/logo-mark-light.png', // ikon PG untuk latar gelap (animasi loading)
+  textLight: '/logo-text-light.png', // tulisan logo untuk latar gelap (animasi loading)
+  team: pic(IMG + 'orang%20berempat.png', 1200),
   whatsapp: '62895610851104',
   whatsappLabel: '+62 895-6108-51104',
   instagram: 'https://www.instagram.com/pulanggawe_/',
@@ -194,10 +200,10 @@ export const WORK_PAGE = {
 };
 
 export const PROJECTS = [
-  { title: 'Social Media Design', tag: 'Social Media', img: IMG + 'ss1.png', desc: { id: 'Feed rapi, sepaket dengan content plan untuk Feeds, Story & Reels.', en: 'A tidy feed, bundled with a content plan for Feeds, Stories & Reels.' } },
-  { title: 'Video Editing', tag: 'Video', img: IMG + 'ss2.png', desc: { id: 'Video kreatif untuk Reels & TikTok.', en: 'Creative video edits for Reels & TikTok.' } },
-  { title: 'Logo Design', tag: 'Branding', img: IMG + 'ss3.png', desc: { id: 'Logo profesional, berkarakter, dan efektif.', en: 'Professional, distinctive and effective logos.' } },
-  { title: 'Motion Graphics', tag: 'Motion', img: IMG + 'ss4.png', desc: { id: 'Grafis & animasi untuk peluncuran produk.', en: 'Graphics & animation for product launches.' } },
+  { title: 'Social Media Design', tag: 'Social Media', img: pic(IMG + 'ss1.png', 828), desc: { id: 'Feed rapi, sepaket dengan content plan untuk Feeds, Story & Reels.', en: 'A tidy feed, bundled with a content plan for Feeds, Stories & Reels.' } },
+  { title: 'Video Editing', tag: 'Video', img: pic(IMG + 'ss2.png', 828), desc: { id: 'Video kreatif untuk Reels & TikTok.', en: 'Creative video edits for Reels & TikTok.' } },
+  { title: 'Logo Design', tag: 'Branding', img: pic(IMG + 'ss3.png', 828), desc: { id: 'Logo profesional, berkarakter, dan efektif.', en: 'Professional, distinctive and effective logos.' } },
+  { title: 'Motion Graphics', tag: 'Motion', img: pic(IMG + 'ss4.png', 828), desc: { id: 'Grafis & animasi untuk peluncuran produk.', en: 'Graphics & animation for product launches.' } },
 ];
 
 /* ---------------------------- HARGA ----------------------------
@@ -296,11 +302,11 @@ export const CONTACT_PAGE = {
 
 /* ---------------------------- GALERI HERO (Circular Carousel) ---------------------------- */
 export const HERO_GALLERY = [
-  { src: IMG + 'orang%20berempat.png', alt: 'Tim Pulang Gawe Studio', title: 'Tim Pulang Gawe', subtitle: 'Studio' },
-  { src: IMG + 'ss1.png', alt: 'Desain social media', title: 'Social Media Design' },
-  { src: IMG + 'ss2.png', alt: 'Editing video', title: 'Video Editing' },
-  { src: IMG + 'ss3.png', alt: 'Desain logo', title: 'Logo Design' },
-  { src: IMG + 'ss4.png', alt: 'Motion graphics', title: 'Motion Graphics' },
+  { src: pic(IMG + 'orang%20berempat.png', 384), alt: 'Tim Pulang Gawe Studio', title: 'Tim Pulang Gawe', subtitle: 'Studio' },
+  { src: pic(IMG + 'ss1.png', 384), alt: 'Desain social media', title: 'Social Media Design' },
+  { src: pic(IMG + 'ss2.png', 384), alt: 'Editing video', title: 'Video Editing' },
+  { src: pic(IMG + 'ss3.png', 384), alt: 'Desain logo', title: 'Logo Design' },
+  { src: pic(IMG + 'ss4.png', 384), alt: 'Motion graphics', title: 'Motion Graphics' },
 ];
 
 /* ---------------------------- STUDI KASUS (Beranda) ----------------------------
@@ -319,11 +325,11 @@ export const CASE = {
   handle: '@skymoon_apartemen',
   frames: [
     { type: 'stat', big: '885K+', lines: [{ id: 'TOTAL VIEWS', en: 'TOTAL VIEWS' }, { id: '44 REELS · OKT–NOV', en: '44 REELS · OCT–NOV' }] },
-    { type: 'video', rank: '#1', views: '389K', poster: './skymoon/top-1.jpg', href: 'https://www.instagram.com/reel/De0-lzmSM4p/' },
+    { type: 'video', rank: '#1', views: '389K', poster: '/skymoon/top-1.jpg', href: 'https://www.instagram.com/reel/De0-lzmSM4p/' },
     { type: 'stat', label: { id: 'VIDEO TERATAS', en: 'TOP VIDEO' }, big: '389K', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '24K LIKES · 89 KOMENTAR', en: '24K LIKES · 89 COMMENTS' }] },
-    { type: 'video', rank: '#2', views: '377K', poster: './skymoon/top-2.jpg', href: 'https://www.instagram.com/reel/DfIT8dtyDx6/' },
+    { type: 'video', rank: '#2', views: '377K', poster: '/skymoon/top-2.jpg', href: 'https://www.instagram.com/reel/DfIT8dtyDx6/' },
     { type: 'stat', label: { id: 'VIDEO KEDUA', en: 'RUNNER-UP' }, big: '377K', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '32K LIKES · 50 KOMENTAR', en: '32K LIKES · 50 COMMENTS' }] },
-    { type: 'video', rank: '#3', views: '76K', poster: './skymoon/poster-top3.jpg', clip: './skymoon/clip-top3.mp4', href: 'https://www.instagram.com/reel/DgL62CTpAAN/' },
+    { type: 'video', rank: '#3', views: '76K', poster: '/skymoon/poster-top3.jpg', clip: '/skymoon/clip-top3.mp4', href: 'https://www.instagram.com/reel/DgL62CTpAAN/' },
     { type: 'stat', big: '56K+', lines: [{ id: 'LIKES DARI 2 VIDEO', en: 'LIKES FROM 2 VIDEOS' }, { id: 'DARI 709 FOLLOWERS', en: 'FROM 709 FOLLOWERS' }] },
   ],
 };

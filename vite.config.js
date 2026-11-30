@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/',
   server: {
     // Foto website lama diteruskan lewat alamat yang sama, supaya bisa dipakai WebGL (Flex Carousel)
     proxy: {

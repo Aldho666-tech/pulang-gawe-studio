@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LangProvider, useRoute } from './lib';
+import { LangProvider, useRoute, useLang, useSeo } from './lib';
 import { Preloader, Header, Footer } from './sections/Layout';
 import { ClickSpark, Cursor } from './components/Interactive';
 import { GridLines, ScrollProgress } from './components/Crafto';
@@ -23,6 +23,8 @@ const PAGES = {
 
 function Site() {
   const { path, param } = useRoute();
+  const { lang } = useLang();
+  useSeo(path, param, lang);
   const [ready, setReady] = useState(false);
   const first = useRef(true);
   const done = useCallback(() => setReady(true), []);

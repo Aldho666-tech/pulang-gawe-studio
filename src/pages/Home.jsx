@@ -68,7 +68,7 @@ export default function Home({ ready }) {
                     {t(UI.cta)} <Arrow width="16" height="16" />
                   </a>
                 </Magnet>
-                <CircleLink href="#/pricing">{t(UI.seePricing)}</CircleLink>
+                <CircleLink href="/pricing">{t(UI.seePricing)}</CircleLink>
               </div>
             </>
           )}
@@ -140,7 +140,7 @@ export default function Home({ ready }) {
         <div className="container">
           <div className="row-head">
             <Eyebrow no="02">{t(HOME.workLabel)}</Eyebrow>
-            <CircleLink href="#/work">{t(UI.seeWork)}</CircleLink>
+            <CircleLink href="/work">{t(UI.seeWork)}</CircleLink>
           </div>
         </div>
         <CircularGallery items={PROJECTS.map((p) => ({ img: p.img, title: p.title, text: t(p.desc) }))} />

@@ -95,20 +95,30 @@ export function GridLines() {
 
 /* ---------------- ScrollProgress ---------------- */
 export function ScrollProgress() {
-  const [p, setP] = useState(0);
+  // Diperbarui langsung ke elemen (tanpa render ulang React tiap scroll) supaya ringan di HP
+  const [shown, setShown] = useState(false);
+  const bar = useRef(null);
   useEffect(() => {
-    const on = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setP(h > 0 ? window.scrollY / h : 0);
+    let raf = 0, h = 0, lastShown = false;
+    const measure = () => { h = document.documentElement.scrollHeight - window.innerHeight; };
+    const update = () => {
+      raf = 0;
+      const p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+      if (bar.current) bar.current.style.transform = `scaleY(${p})`;
+      const s = p > 0.03;
+      if (s !== lastShown) { lastShown = s; setShown(s); }
     };
-    on();
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const ro = new ResizeObserver(() => { measure(); on(); });
+    ro.observe(document.body);
+    measure(); update();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    return () => { window.removeEventListener('scroll', on); ro.disconnect(); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`scroll-progress ${p > 0.03 ? 'is-in' : ''}`} aria-label="Kembali ke atas">
+    <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`scroll-progress ${shown ? 'is-in' : ''}`} aria-label="Kembali ke atas">
       <span className="scroll-progress-label">Scroll to top</span>
-      <span className="scroll-progress-bar"><span style={{ transform: `scaleY(${p})` }} /></span>
+      <span className="scroll-progress-bar"><span ref={bar} style={{ transform: 'scaleY(0)' }} /></span>
     </a>
   );
 }

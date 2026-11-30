@@ -58,10 +58,17 @@ export default function CircularGallery({ items, bend = 1, cardWidth = 300 }) {
         c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
         c.style.pointerEvents = fade > 0.5 ? 'auto' : 'none';
       }
-      raf = requestAnimationFrame(loop);
+      raf = visible ? requestAnimationFrame(loop) : 0;
     };
+    // Hanya beranimasi saat galeri terlihat di layar (hemat baterai & lancar di HP)
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    }, { rootMargin: '100px' });
+    if (wrap.current) io.observe(wrap.current);
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [n, bend, w]);
 
   const nudge = (k) => {

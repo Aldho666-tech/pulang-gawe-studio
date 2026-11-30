@@ -19,7 +19,7 @@ function VideoCard({ f, handle, link }) {
   }, []);
   return (
     <a className="cs-card cs-card--video" href={f.href || link} target="_blank" rel="noreferrer" data-cursor="Instagram">
-      {f.clip ? <video ref={ref} src={f.clip} poster={f.poster} muted loop playsInline preload="none" /> : <img src={f.poster} alt="" loading="lazy" />}
+      {f.clip ? <video ref={ref} src={f.clip} poster={f.poster} muted loop playsInline preload="none" /> : <img src={f.poster} alt={`Reels Skymoon ${f.rank} — ${f.views} views`} loading="lazy" decoding="async" />}
       {f.views && <span className="cs-views"><b>{f.rank}</b> {f.views} views</span>}
       <span className="cs-handle"><Instagram width="12" height="12" /> {handle}</span>
       <span className="cs-play" aria-hidden="true">
@@ -58,10 +58,16 @@ export default function CaseFilm({ data }) {
       const half = el.scrollWidth / 2;
       st.current.x = (st.current.x + speed * dt) % half;
       el.style.transform = `translate3d(${-st.current.x}px,0,0)`;
-      raf = requestAnimationFrame(loop);
+      raf = visible ? requestAnimationFrame(loop) : 0;
     };
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    });
+    io.observe(el.parentElement);
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, []);
 
   let statIndex = 0;

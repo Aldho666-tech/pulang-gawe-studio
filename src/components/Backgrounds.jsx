@@ -81,25 +81,32 @@ export function Aurora({ colors = ['#FFE45C', '#FFFFFF', '#FF9F1C'], bg = '#FBD5
     resize();
     window.addEventListener('resize', resize);
 
-    let raf, visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
+    let raf = 0, visible = true, lastDraw = 0;
     const reduced = prefersReducedMotion();
+    // HP: cukup 30 fps — geraknya pelan, jadi mata tidak bisa membedakan
+    const minGap = window.matchMedia('(hover: none), (pointer: coarse)').matches ? 33 : 0;
     const t0 = performance.now();
     const loop = (now) => {
-      if (visible) {
+      raf = 0;
+      if (now - lastDraw >= minGap) {
+        lastDraw = now;
         gl.uniform1f(uT, ((now - t0) / 1000) * speed);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      if (!reduced) raf = requestAnimationFrame(loop);
+      if (!reduced && visible) raf = requestAnimationFrame(loop);
     };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    });
+    io.observe(canvas);
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, [colors, bg, speed]);
+  }, [colors.join(), bg, speed]); // eslint-disable-line react-hooks/exhaustive-deps
   return <canvas ref={ref} className={`aurora ${className}`} aria-hidden="true" />;
 }
 

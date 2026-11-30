@@ -168,7 +168,7 @@ export function CtaBand() {
               <WhatsApp width="18" height="18" /> {t(UI.cta)}
             </StarBorder>
           </Magnet>
-          <CircleLink href="#/pricing" light>{t(UI.seePricing)}</CircleLink>
+          <CircleLink href="/pricing" light>{t(UI.seePricing)}</CircleLink>
         </div>
       </div>
     </Scene>

@@ -39,7 +39,7 @@ export default function StepScroll({ eyebrow, items, renderVisual }) {
     window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
-  const shift = prefersReducedMotion() ? 0 : (state.local - 0.5) * -60;
+  const shift = prefersReducedMotion() ? 0 : (state.local - 0.5) * (typeof window !== 'undefined' && window.innerWidth < 900 ? -24 : -60);
 
   return (
     <section ref={ref} className="steps" style={{ height: `${n * 90 + 40}vh` }}>

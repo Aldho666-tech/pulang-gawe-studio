@@ -1,6 +1,7 @@
 // Infrastruktur: bahasa (ID/EN), router per halaman (hash), dan parallax.
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from './components/hooks';
+import { routeFor, SITE_URL } from './seo';
 
 /* ---------------- Bahasa ---------------- */
 const LangCtx = createContext({ lang: 'id', setLang: () => {} });
@@ -30,31 +31,83 @@ export function useLang() {
   return { lang, setLang, t };
 }
 
-/* ---------------- Router (hash) ----------------
-   Alamat halaman: #/ , #/about , #/services , #/work , #/pricing/social , #/faq , #/contact
-   Hash dipakai supaya jalan di Netlify maupun dibuka langsung dari file. */
+/* ---------------- Router ----------------
+   Alamat halaman biasa: / , /about , /services , /work , /pricing/social , /faq , /contact
+   (alamat lama #/about otomatis dialihkan). Butuh server yang mengarahkan semua
+   alamat ke index.html — sudah diatur di vercel.json dan public/_redirects. */
 const parse = () => {
-  const h = window.location.hash.replace(/^#/, '') || '/';
-  const parts = h.split('/').filter(Boolean);
+  const parts = window.location.pathname.split('/').filter(Boolean);
   return { path: '/' + (parts[0] || ''), param: parts[1] || null };
 };
+
+if (typeof window !== 'undefined' && window.location.hash.startsWith('#/')) {
+  window.history.replaceState(null, '', window.location.hash.slice(1));
+}
+
+export function navigate(to) {
+  if (to === window.location.pathname) return;
+  window.history.pushState(null, '', to);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
 
 export function useRoute() {
   const [route, setRoute] = useState(parse);
   useEffect(() => {
     const on = () => setRoute(parse());
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    // Semua link internal (href="/...") pindah halaman tanpa memuat ulang
+    const click = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || a.hasAttribute('download')) return;
+      const href = a.getAttribute('href');
+      if (!href || !href.startsWith('/') || href.startsWith('//')) return;
+      if (/\.[a-z0-9]{2,4}$/i.test(href)) return; // file (gambar, pdf, dll.)
+      e.preventDefault();
+      navigate(href);
+    };
+    window.addEventListener('popstate', on);
+    document.addEventListener('click', click);
+    return () => {
+      window.removeEventListener('popstate', on);
+      document.removeEventListener('click', click);
+    };
   }, []);
   return route;
 }
 
 export function Link({ to, children, className = '', ...rest }) {
   return (
-    <a href={`#${to}`} className={className} {...rest}>
+    <a href={to} className={className} {...rest}>
       {children}
     </a>
   );
+}
+
+/* ---------------- SEO per halaman ---------------- */
+const setMeta = (attr, key, val) => {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+  el.setAttribute('content', val);
+};
+
+export function useSeo(path, param, lang) {
+  useEffect(() => {
+    const r = routeFor(path, param);
+    const url = SITE_URL + (r.path === '/' ? '/' : r.path); // selalu domain resmi, walau dibuka dari *.vercel.app
+    const title = r.title[lang] || r.title.id;
+    const desc = r.desc[lang] || r.desc.id;
+    document.title = title;
+    setMeta('name', 'description', desc);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', desc);
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'id_ID');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', desc);
+    let c = document.head.querySelector('link[rel="canonical"]');
+    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+    c.href = url;
+  }, [path, param, lang]);
 }
 
 /* ---------------- Parallax ---------------- */
