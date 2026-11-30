@@ -25,6 +25,7 @@ export const BRAND = {
   team: pic(IMG + 'orang%20berempat.png', 1200),
   whatsapp: '62895610851104',
   whatsappLabel: '+62 895-6108-51104',
+  email: 'pulanggawestudiocreative@gmail.com',
   instagram: 'https://www.instagram.com/pulanggawe_/',
   instagramHandle: '@pulanggawe_',
   tiktok: 'https://www.tiktok.com/@pulanggawee',

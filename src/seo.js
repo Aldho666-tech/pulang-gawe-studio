@@ -148,6 +148,7 @@ export function jsonLd(site, path) {
     logo: `${site}/logo-dark.png`,
     image: `${site}${OG_IMAGE}`,
     telephone: `+${BRAND.whatsapp}`,
+    email: BRAND.email,
     priceRange: 'Rp',
     areaServed: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi', 'Indonesia'].map((n) => ({ '@type': 'Place', name: n })),
     sameAs: [BRAND.instagram, BRAND.tiktok],
