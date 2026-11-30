@@ -224,7 +224,7 @@ export const PRICING_PAGE = {
 
 export const PRICING = {
   social: {
-    note: { id: 'Kontrak minimal 1 bulan. Harga belum termasuk biaya iklan dan talent/model.', en: 'Minimum 1-month contract. Prices exclude ad spend and talent/models.' },
+    note: { id: 'Kontrak minimal 1 bulan. Harga belum termasuk biaya iklan dan talent/model. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Minimum 1-month contract. Prices exclude ad spend and talent/models. Packages can also be tailored to your needs.' },
     tiers: [
       { name: 'Starter', price: 1500000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk usaha yang baru mulai rapi di Instagram.', en: 'For businesses just getting started on Instagram.' }, features: { id: ['8 konten feed / bulan', '4 video Reels', 'Content plan bulanan', 'Caption & hashtag', '1x revisi per konten', 'Laporan bulanan'], en: ['8 feed posts / month', '4 Reels videos', 'Monthly content plan', 'Captions & hashtags', '1 revision per post', 'Monthly report'] } },
       { name: 'Growth', price: 3000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk brand yang ingin tumbuh konsisten.', en: 'For brands that want consistent growth.' }, features: { id: ['12 konten feed / bulan', '8 video Reels / TikTok', '1x sesi foto + 50+ foto edit', 'Story harian', 'Riset kompetitor', 'Penjadwalan & posting', '2x revisi per konten', 'Laporan insight bulanan'], en: ['12 feed posts / month', '8 Reels / TikTok videos', '1 photo session + 50+ edited photos', 'Daily stories', 'Competitor research', 'Scheduling & posting', '2 revisions per post', 'Monthly insight report'] } },
@@ -232,7 +232,7 @@ export const PRICING = {
     ],
   },
   web: {
-    note: { id: 'Harga sudah termasuk domain .com dan hosting tahun pertama.', en: 'Prices include a .com domain and first-year hosting.' },
+    note: { id: 'Harga sudah termasuk domain .com dan hosting tahun pertama. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Prices include a .com domain and first-year hosting. Packages can also be tailored to your needs.' },
     tiers: [
       { name: 'Landing Page', price: 2500000, unit: { id: 'sekali bayar', en: 'one-time' }, desc: { id: 'Satu halaman untuk promosi produk atau jasa.', en: 'A single page to promote a product or service.' }, features: { id: ['1 halaman responsif', 'Tombol WhatsApp', 'SEO dasar', '2x revisi', 'Selesai ± 7 hari kerja'], en: ['1 responsive page', 'WhatsApp button', 'Basic SEO', '2 revisions', 'Ready in ± 7 working days'] } },
       { name: 'Company Profile', price: 4500000, popular: true, unit: { id: 'sekali bayar', en: 'one-time' }, desc: { id: 'Website lengkap untuk profil usaha.', en: 'A complete website for your business profile.' }, features: { id: ['Hingga 6 halaman', 'Desain custom sesuai brand', 'Form kontak & WhatsApp', 'SEO dasar & Google Maps', '3x revisi', 'Selesai ± 14 hari kerja'], en: ['Up to 6 pages', 'Custom brand design', 'Contact form & WhatsApp', 'Basic SEO & Google Maps', '3 revisions', 'Ready in ± 14 working days'] } },
@@ -240,7 +240,7 @@ export const PRICING = {
     ],
   },
   wedding: {
-    note: { id: 'Area Jabodetabek. Di luar area dikenakan biaya transport.', en: 'Greater Jakarta area. Travel fees apply outside the area.' },
+    note: { id: 'Area Jabodetabek. Di luar area dikenakan biaya transport. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Greater Jakarta area. Travel fees apply outside the area. Packages can also be tailored to your needs.' },
     tiers: [
       { name: 'Lamaran', price: 2000000, unit: { id: '/ acara', en: '/ event' }, desc: { id: 'Dokumentasi acara lamaran atau intimate.', en: 'Coverage for engagements or intimate events.' }, features: { id: ['1 fotografer', 'Hingga 4 jam', '100+ foto edit', 'File digital (Google Drive)'], en: ['1 photographer', 'Up to 4 hours', '100+ edited photos', 'Digital files (Google Drive)'] } },
       { name: 'Akad / Resepsi', price: 3500000, popular: true, unit: { id: '/ acara', en: '/ event' }, desc: { id: 'Untuk akad atau resepsi dalam satu hari.', en: 'For a ceremony or reception in one day.' }, features: { id: ['2 fotografer', 'Hingga 8 jam', '250+ foto edit', 'Video highlight 1 menit', 'File digital'], en: ['2 photographers', 'Up to 8 hours', '250+ edited photos', '1-minute highlight video', 'Digital files'] } },
@@ -248,7 +248,7 @@ export const PRICING = {
     ],
   },
   product: {
-    note: { id: 'Produk dikirim ke studio kami atau sesi di lokasi kamu (biaya transport terpisah).', en: 'Send products to our studio or book an on-site session (travel fee separate).' },
+    note: { id: 'Produk dikirim ke studio kami atau sesi di lokasi kamu (biaya transport terpisah). Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Send products to our studio or book an on-site session (travel fee separate). Packages can also be tailored to your needs.' },
     tiers: [
       { name: 'Basic', price: 750000, unit: { id: '/ 10 foto', en: '/ 10 photos' }, desc: { id: 'Foto katalog latar polos.', en: 'Plain-background catalog shots.' }, features: { id: ['10 foto edit', 'Latar putih / polos', 'Siap marketplace', 'Selesai ± 3 hari'], en: ['10 edited photos', 'White / plain background', 'Marketplace-ready', 'Ready in ± 3 days'] } },
       { name: 'Standard', price: 1500000, popular: true, unit: { id: '/ 25 foto', en: '/ 25 photos' }, desc: { id: 'Katalog + konsep untuk social media.', en: 'Catalog plus social media concepts.' }, features: { id: ['25 foto edit', 'Latar polos + lifestyle', 'Properti styling dasar', 'Siap feed Instagram', 'Selesai ± 5 hari'], en: ['25 edited photos', 'Plain + lifestyle shots', 'Basic styling props', 'Instagram-feed ready', 'Ready in ± 5 days'] } },
@@ -256,7 +256,7 @@ export const PRICING = {
     ],
   },
   ads: {
-    note: { id: 'Harga adalah biaya jasa pengelolaan, belum termasuk budget iklan yang dibayar ke platform.', en: 'Prices are management fees and exclude the ad budget paid to the platform.' },
+    note: { id: 'Harga adalah biaya jasa pengelolaan, belum termasuk budget iklan yang dibayar ke platform. Isi paket juga bisa disesuaikan dengan kebutuhanmu.', en: 'Prices are management fees and exclude the ad budget paid to the platform. Packages can also be tailored to your needs.' },
     tiers: [
       { name: 'Starter Ads', price: 1000000, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Satu platform, satu tujuan.', en: 'One platform, one goal.' }, features: { id: ['1 platform (Meta / TikTok)', '2 campaign aktif', 'Riset audiens', 'Laporan bulanan'], en: ['1 platform (Meta / TikTok)', '2 active campaigns', 'Audience research', 'Monthly report'] } },
       { name: 'Growth Ads', price: 2000000, popular: true, unit: { id: '/ bulan', en: '/ month' }, desc: { id: 'Untuk mengejar penjualan rutin.', en: 'For steady sales growth.' }, features: { id: ['2 platform', 'Hingga 5 campaign', 'Desain materi iklan', 'A/B testing', 'Laporan 2 mingguan'], en: ['2 platforms', 'Up to 5 campaigns', 'Ad creative design', 'A/B testing', 'Bi-weekly report'] } },
