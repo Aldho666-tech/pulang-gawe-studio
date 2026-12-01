@@ -17,7 +17,7 @@ const makeSlots = (n) =>
     return { x, d, start: -0.12 + (i / (n - 1)) * 0.82, r: ((i * 37) % 15) - 7 };
   });
 
-export default function FeedArchive({ items, clients = [] }) {
+export default function FeedArchive({ items, clients = [], no = '04' }) {
   const { lang } = useLang();
   const section = useRef(null);
   const stage = useRef(null);
@@ -88,7 +88,7 @@ export default function FeedArchive({ items, clients = [] }) {
     <section ref={section} className="feed-archive" id="arsip-visual" aria-label={lang === 'id' ? 'Arsip desain feed Instagram' : 'Instagram feed design archive'}>
       <div ref={stage} className="fa-stage">
         <div className="fa-top container">
-          <Eyebrow no="04">{lang === 'id' ? 'Feed Instagram' : 'Instagram feed'}</Eyebrow>
+          <Eyebrow no={no}>{lang === 'id' ? 'Feed Instagram' : 'Instagram feed'}</Eyebrow>
         </div>
 
         <h2 className="fa-word" aria-hidden="true">
