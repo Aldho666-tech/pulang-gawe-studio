@@ -60,6 +60,15 @@ export default function FeedArchive({ items, clients = [] }) {
         el.style.width = `${w}px`;
         el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg)`;
         el.style.opacity = u < -0.05 || u > 1.05 ? '0' : '1'; // penuh, tidak pudar
+        // Makin ke atas makin blur (mulai dari tengah layar). Dibulatkan per 0,5px
+        // supaya browser tidak menggambar ulang blur di setiap piksel scroll.
+        const far = s.d < 0.2 ? 2.5 : 0;
+        const rise = Math.max(0, Math.min(1, (u - 0.5) / 0.45));
+        const blur = Math.round(Math.max(far, rise * 5) * 2) / 2;
+        if (el._blur !== blur) {
+          el._blur = blur;
+          el.firstChild.style.filter = blur ? `blur(${blur}px)` : 'none';
+        }
         el.style.zIndex = String(Math.round(s.d * 10) + (s.d > 0.5 ? 10 : 0));
       });
     };
@@ -92,7 +101,7 @@ export default function FeedArchive({ items, clients = [] }) {
         </h2>
 
         {placed.map((s, i) => (
-          <figure key={i} ref={(el) => (cards.current[i] = el)} className={`fa-card ${s.d < 0.2 ? 'fa-card--far' : ''}`}>
+          <figure key={i} ref={(el) => (cards.current[i] = el)} className="fa-card">
             <img src={s.item.src} alt={`Desain feed Instagram ${s.item.client}`} loading="lazy" decoding="async" draggable="false" />
           </figure>
         ))}

@@ -833,8 +833,9 @@ a:hover .tilted-inner img { filter: none; }
 .fa-card { position: absolute; top: 0; left: 0; margin: 0; width: 200px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--soft);
   box-shadow: 0 30px 60px -28px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.04); will-change: transform; transform: translate3d(0, 120vh, 0); opacity: 0; }
 .fa-card img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
-/* Hanya beberapa kartu paling jauh yang sedikit blur (kesan kedalaman) */
-.fa-card--far img { filter: blur(2.5px); transform: scale(1.04); }
+/* Blur diatur dari FeedArchive.jsx: kartu paling jauh sedikit blur,
+   dan semua kartu makin blur saat naik ke atas layar */
+.fa-card img { transform: scale(1.04); }
 .fa-top { position: absolute; top: clamp(96px, 13vh, 130px); left: 0; right: 0; z-index: 30; pointer-events: none; }
 .fa-bottom { position: absolute; bottom: clamp(24px, 5vh, 48px); left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; pointer-events: none; }
 .fa-top .eyebrow { background: rgba(255,255,255,.9); padding: 4px 14px 4px 4px; border-radius: 99px; }
