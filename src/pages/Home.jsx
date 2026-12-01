@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CASE, HERO_GALLERY, HOME, SERVICES, SERVICES_PAGE, PROJECTS, TESTIMONIALS, UI, wa } from '../data';
+import { CASE, CASE_FUMURE, HERO_GALLERY, HOME, SERVICES, SERVICES_PAGE, PROJECTS, TESTIMONIALS, UI, wa } from '../data';
 import { useLang, Link, Parallax, Scene } from '../lib';
 import { SplitText, ScrollReveal } from '../components/TextAnimations';
 import StepScroll from '../components/StepScroll';
@@ -148,6 +148,7 @@ export default function Home({ ready }) {
 
       {/* ---------- STUDI KASUS: SKYMOON ---------- */}
       <CaseFilm data={CASE} />
+      <CaseFilm data={CASE_FUMURE} />
 
       {/* ---------- 5. TESTIMONI ---------- */}
       <HomeTesti />

@@ -327,6 +327,10 @@ export const CASE = {
     en: 'A daily-rental apartment in BSD, Tangerang. We run its Instagram content — and two videos reached almost 400K views from an account with 709 followers.',
   },
   link: 'https://www.instagram.com/skymoon_apartemen/reels/',
+  linkLabel: { id: 'Lihat reels Skymoon', en: 'See Skymoon reels' },
+  source: { id: 'Data Instagram @skymoon_apartemen per 28 Nov 2026', en: 'Instagram data for @skymoon_apartemen as of 28 Nov 2026' },
+  platform: 'instagram',
+  part: '01',
   handle: '@skymoon_apartemen',
   frames: [
     { type: 'stat', big: '885K+', lines: [{ id: 'TOTAL VIEWS', en: 'TOTAL VIEWS' }, { id: '44 REELS · OKT–NOV', en: '44 REELS · OCT–NOV' }] },
@@ -336,5 +340,31 @@ export const CASE = {
     { type: 'stat', label: { id: 'VIDEO KEDUA', en: 'RUNNER-UP' }, big: '377K', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '32K LIKES · 50 KOMENTAR', en: '32K LIKES · 50 COMMENTS' }] },
     { type: 'video', rank: '#3', views: '76K', poster: '/skymoon/poster-top3.jpg', clip: '/skymoon/clip-top3.mp4', href: 'https://www.instagram.com/reel/DgL62CTpAAN/' },
     { type: 'stat', big: '56K+', lines: [{ id: 'LIKES DARI 2 VIDEO', en: 'LIKES FROM 2 VIDEOS' }, { id: 'DARI 709 FOLLOWERS', en: 'FROM 709 FOLLOWERS' }] },
+  ],
+};
+
+// Studi kasus kedua — Fumure Indonesia (TikTok). Data per 1 Des 2026.
+export const CASE_FUMURE = {
+  id: 'studi-kasus-fumure',
+  part: '02',
+  flip: true,
+  platform: 'tiktok',
+  onAir: { id: 'TAYANG · 2026', en: 'ON AIR · 2026' },
+  title: 'Fumure Indonesia',
+  desc: {
+    id: 'Akun TikTok seputar kebun, pertanian, dan alat tani. Kami pegang kontennya — satu video tembus 8,9 juta views, dan akunnya kini diikuti 44,3 ribu followers.',
+    en: 'A TikTok account about orchards, farming and farm tools. We run its content — one video passed 8.9 million views, and the account now has 44.3K followers.',
+  },
+  link: 'https://www.tiktok.com/@fumure.indonesia',
+  linkLabel: { id: 'Lihat TikTok Fumure', en: 'See Fumure on TikTok' },
+  source: { id: 'Data TikTok @fumure.indonesia per 1 Des 2026', en: 'TikTok data for @fumure.indonesia as of 1 Dec 2026' },
+  handle: '@fumure.indonesia',
+  frames: [
+    { type: 'stat', big: '11.1M+', lines: [{ id: 'TOTAL VIEWS', en: 'TOTAL VIEWS' }, { id: 'DARI 2 VIDEO', en: 'FROM 2 VIDEOS' }] },
+    { type: 'video', rank: '#1', views: '8.9M', poster: '/fumure/poster-1.jpg', clip: '/fumure/clip-1.mp4', href: 'https://www.tiktok.com/@fumure.indonesia/video/7666383808760909076' },
+    { type: 'stat', label: { id: 'VIDEO TERATAS', en: 'TOP VIDEO' }, big: '8.9M', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '226K LIKES · 4K KOMENTAR', en: '226K LIKES · 4K COMMENTS' }] },
+    { type: 'video', rank: '#2', views: '2.2M', poster: '/fumure/poster-2.jpg', clip: '/fumure/clip-2.mp4', href: 'https://www.tiktok.com/@fumure.indonesia/video/7591801868490116372' },
+    { type: 'stat', label: { id: 'VIDEO KEDUA', en: 'RUNNER-UP' }, big: '2.2M', lines: [{ id: 'VIEWS', en: 'VIEWS' }, { id: '35.9K LIKES · 573 KOMENTAR', en: '35.9K LIKES · 573 COMMENTS' }] },
+    { type: 'stat', big: '44.3K', lines: [{ id: 'FOLLOWERS', en: 'FOLLOWERS' }, { id: '364.5K LIKES TOTAL', en: '364.5K TOTAL LIKES' }] },
   ],
 };

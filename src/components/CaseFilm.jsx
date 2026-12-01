@@ -1,4 +1,4 @@
-// Studi kasus (Skymoon) — gaya Pulang Gawe: judul + barisan kartu angka & video
+// Studi kasus (Skymoon, Fumure, ...) — gaya Pulang Gawe: judul + barisan kartu angka & video
 // yang bergerak pelan di atas pita kuning miring. Video diputar saat terlihat.
 import { useEffect, useRef } from 'react';
 import { useLang } from '../lib';
@@ -6,9 +6,11 @@ import { SplitText, BlurText, FadeContent } from './TextAnimations';
 import { prefersReducedMotion } from './hooks';
 import { Eyebrow } from '../sections/Layout';
 import { CircleLink } from './Crafto';
-import { Instagram } from './Icons';
+import { Instagram, TikTok } from './Icons';
 
-function VideoCard({ f, handle, link }) {
+function VideoCard({ f, handle, link, platform, title }) {
+  const tiktok = platform === 'tiktok';
+  const Icon = tiktok ? TikTok : Instagram;
   const ref = useRef(null);
   useEffect(() => {
     const v = ref.current;
@@ -18,10 +20,10 @@ function VideoCard({ f, handle, link }) {
     return () => io.disconnect();
   }, []);
   return (
-    <a className="cs-card cs-card--video" href={f.href || link} target="_blank" rel="noreferrer" data-cursor="Instagram">
-      {f.clip ? <video ref={ref} src={f.clip} poster={f.poster} muted loop playsInline preload="none" /> : <img src={f.poster} alt={`Reels Skymoon ${f.rank} — ${f.views} views`} loading="lazy" decoding="async" />}
+    <a className="cs-card cs-card--video" href={f.href || link} target="_blank" rel="noreferrer" data-cursor={tiktok ? 'TikTok' : 'Instagram'}>
+      {f.clip ? <video ref={ref} src={f.clip} poster={f.poster} muted loop playsInline preload="none" /> : <img src={f.poster} alt={`${tiktok ? 'Video TikTok' : 'Reels'} ${title} ${f.rank} — ${f.views} views`} loading="lazy" decoding="async" />}
       {f.views && <span className="cs-views"><b>{f.rank}</b> {f.views} views</span>}
-      <span className="cs-handle"><Instagram width="12" height="12" /> {handle}</span>
+      <span className="cs-handle"><Icon width="12" height="12" /> {handle}</span>
       <span className="cs-play" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
       </span>
@@ -55,7 +57,7 @@ export default function CaseFilm({ data }) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       speed += ((st.current.hover ? 6 : 34) - speed) * Math.min(1, dt * 3);
-      const half = el.scrollWidth / 2;
+      const half = el.scrollWidth / 3; // 3 salinan → layar lebar tetap penuh
       st.current.x = (st.current.x + speed * dt) % half;
       el.style.transform = `translate3d(${-st.current.x}px,0,0)`;
       raf = visible ? requestAnimationFrame(loop) : 0;
@@ -74,17 +76,17 @@ export default function CaseFilm({ data }) {
   const render = (keyPrefix) =>
     data.frames.map((f, i) =>
       f.type === 'video' ? (
-        <VideoCard key={keyPrefix + i} f={f} handle={data.handle} link={data.link} />
+        <VideoCard key={keyPrefix + i} f={f} handle={data.handle} link={data.link} platform={data.platform} title={data.title} />
       ) : (
         <StatCard key={keyPrefix + i} f={f} t={t} tone={statIndex++ % 2 ? 'dark' : 'yellow'} />
       )
     );
 
   return (
-    <section className="case-study section" id="studi-kasus">
+    <section className={`case-study section ${data.flip ? 'case-study--flip' : ''}`} id={data.id || 'studi-kasus'}>
       <div className="container cs-head">
         <div className="cs-head-left">
-          <Eyebrow no="03">{lang === 'id' ? 'Studi kasus' : 'Case study'}</Eyebrow>
+          <Eyebrow no={data.no || '03'}>{(lang === 'id' ? 'Studi kasus' : 'Case study') + (data.part ? ` · ${data.part}` : '')}</Eyebrow>
           <SplitText as="h2" key={lang + 't'} text={data.title} splitBy="words" stagger={80} className="h-xl cs-title" />
           <div className="cs-tags">
             <span>Social Media Management</span>
@@ -94,7 +96,7 @@ export default function CaseFilm({ data }) {
         </div>
         <FadeContent className="cs-head-right" delay={200}>
           <BlurText key={lang + 'd'} text={t(data.desc)} className="cs-desc" stagger={18} />
-          <CircleLink href={data.link} external>{lang === 'id' ? 'Lihat reels Skymoon' : 'See Skymoon reels'}</CircleLink>
+          <CircleLink href={data.link} external>{t(data.linkLabel)}</CircleLink>
         </FadeContent>
       </div>
 
@@ -107,12 +109,13 @@ export default function CaseFilm({ data }) {
           <div ref={track} className="cs-track">
             {render('a')}
             {render('b')}
+            {render('c')}
           </div>
         </div>
       </div>
 
       <div className="container cs-foot">
-        <span>{lang === 'id' ? 'Data Instagram @skymoon_apartemen per 28 Nov 2026' : 'Instagram data for @skymoon_apartemen as of 28 Nov 2026'}</span>
+        <span>{t(data.source)}</span>
       </div>
     </section>
   );

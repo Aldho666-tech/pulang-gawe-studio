@@ -795,6 +795,8 @@ a:hover .tilted-inner img { filter: none; }
 .cs-card--yellow .cs-stat-rule { background: var(--ink); }
 .cs-stat-line { font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
 .cs-foot { margin-top: clamp(40px, 5vw, 60px); font-size: .74rem; color: var(--text); }
+/* Studi kasus kedua: jarak lebih rapat ke studi kasus sebelumnya */
+.case-study--flip { padding-top: 0; }
 @media (max-width: 900px) {
   .cs-head { grid-template-columns: 1fr; align-items: start; }
 }
