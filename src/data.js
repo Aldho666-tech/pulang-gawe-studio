@@ -368,3 +368,16 @@ export const CASE_FUMURE = {
     { type: 'stat', big: '44.3K', lines: [{ id: 'FOLLOWERS', en: 'FOLLOWERS' }, { id: '364.5K LIKES TOTAL', en: '364.5K TOTAL LIKES' }] },
   ],
 };
+
+// Arsip Visual — desain feed Instagram klien (gambar di public/feed)
+const FEED_BRANDS = [
+  { key: 'batara', name: 'Batara Parkview' },
+  { key: 'benhill', name: 'Ben & Hill' },
+  { key: 'collins', name: 'Collins Boulevard' },
+  { key: 'tv2', name: 'Triraksa Village 2' },
+];
+export const FEED_CLIENTS = FEED_BRANDS.map((b) => b.name);
+// 6 desain per klien, diselang-seling supaya klien tidak menumpuk berurutan
+export const FEED = Array.from({ length: 6 }, (_, n) =>
+  FEED_BRANDS.map((b) => ({ src: `/feed/${b.key}-${n + 1}.webp`, client: b.name }))
+).flat();
