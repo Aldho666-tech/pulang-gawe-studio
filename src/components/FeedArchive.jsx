@@ -83,8 +83,12 @@ export default function FeedArchive({ items, clients = [] }) {
         </div>
 
         <h2 className="fa-word" aria-hidden="true">
-          <span>{lang === 'id' ? 'Arsip' : 'Visual'}</span>
-          <span>{lang === 'id' ? 'Visual' : 'Archive'}</span>
+          {/* Kata "Visual" selalu hitam, di bahasa apa pun */}
+          {lang === 'id' ? (
+            <><span>Arsip</span><span className="fa-word-dark">Visual</span></>
+          ) : (
+            <><span className="fa-word-dark">Visual</span><span>Archive</span></>
+          )}
         </h2>
 
         {placed.map((s, i) => (
