@@ -59,7 +59,7 @@ export default function FeedArchive({ items, clients = [] }) {
         const rot = s.r * (1 - u * 0.6);
         el.style.width = `${w}px`;
         el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg)`;
-        el.style.opacity = u < -0.05 || u > 1.05 ? '0' : String(0.55 + s.d * 0.45);
+        el.style.opacity = u < -0.05 || u > 1.05 ? '0' : '1'; // penuh, tidak pudar
         el.style.zIndex = String(Math.round(s.d * 10) + (s.d > 0.5 ? 10 : 0));
       });
     };

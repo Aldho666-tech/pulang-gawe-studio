@@ -837,6 +837,7 @@ a:hover .tilted-inner img { filter: none; }
 .fa-card--far img { filter: blur(2.5px); transform: scale(1.04); }
 .fa-top { position: absolute; top: clamp(96px, 13vh, 130px); left: 0; right: 0; z-index: 30; pointer-events: none; }
 .fa-bottom { position: absolute; bottom: clamp(24px, 5vh, 48px); left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; pointer-events: none; }
+.fa-top .eyebrow { background: rgba(255,255,255,.9); padding: 4px 14px 4px 4px; border-radius: 99px; }
 .fa-bottom p { margin: 0; font-size: .9rem; color: var(--text); background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 99px; }
 .fa-clients { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .fa-clients li { padding: 6px 12px; border-radius: 99px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .08em; }
