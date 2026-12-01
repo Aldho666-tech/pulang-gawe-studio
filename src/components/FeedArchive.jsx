@@ -102,7 +102,7 @@ export default function FeedArchive({ items, clients = [], no = '04' }) {
 
         {placed.map((s, i) => (
           <figure key={i} ref={(el) => (cards.current[i] = el)} className="fa-card">
-            <img src={s.item.src} alt={`Desain feed Instagram ${s.item.client}`} loading="lazy" decoding="async" draggable="false" />
+            <img src={s.item.src} alt={`Desain feed Instagram ${s.item.client}`.trim()} loading="lazy" decoding="async" draggable="false" />
           </figure>
         ))}
 

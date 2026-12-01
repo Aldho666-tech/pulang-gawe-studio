@@ -29,8 +29,8 @@ function FeedGrid() {
         <div className="feed-grid" key={client}>
           {list.map((f, i) => (
             <FadeContent key={f.src} delay={(i % 4) * 80} className="feed-tile">
-              <img src={f.src} alt={`Desain feed Instagram ${f.client}`} loading="lazy" decoding="async" />
-              <span className="feed-tile-client">{f.client}</span>
+              <img src={f.src} alt={`Desain feed Instagram ${f.client}`.trim()} loading="lazy" decoding="async" />
+              {f.client && <span className="feed-tile-client">{f.client}</span>}
             </FadeContent>
           ))}
         </div>

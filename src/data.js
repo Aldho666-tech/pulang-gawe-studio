@@ -372,11 +372,11 @@ export const CASE_FUMURE = {
 // Arsip Visual — desain feed Instagram klien (gambar di public/feed)
 const FEED_BRANDS = [
   { key: 'batara', name: 'Batara Parkview' },
-  { key: 'benhill', name: 'Ben & Hill' },
+  { key: 'benhill', name: '' }, // desain tetap tampil, tanpa keterangan nama klien
   { key: 'collins', name: 'Collins Boulevard' },
   { key: 'tv2', name: 'Triraksa Village 2' },
 ];
-export const FEED_CLIENTS = FEED_BRANDS.map((b) => b.name);
+export const FEED_CLIENTS = FEED_BRANDS.map((b) => b.name).filter(Boolean);
 // 6 desain per klien, diselang-seling supaya klien tidak menumpuk berurutan
 export const FEED = Array.from({ length: 6 }, (_, n) =>
   FEED_BRANDS.map((b) => ({ src: `/feed/${b.key}-${n + 1}.webp`, client: b.name }))
