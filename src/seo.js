@@ -17,21 +17,21 @@ export const ROUTES = [
   {
     path: '/',
     title: {
-      id: 'Pulang Gawe Studio — Jasa Kelola Social Media & Creative Agency',
-      en: 'Pulang Gawe Studio — Social Media Management & Creative Agency',
+      id: 'Pulang Gawe Studio — Creative Agency Tangerang | Social Media sampai Website',
+      en: 'Pulang Gawe Studio — Creative Agency in Tangerang | Social Media to Websites',
     },
     desc: {
-      id: 'Jasa kelola social media (Instagram & TikTok) untuk brand dan UMKM di Jabodetabek: content plan, desain, video Reels, posting, sampai laporan. Juga jasa website, wedding photography, foto produk, dan digital ads.',
-      en: 'Social media management (Instagram & TikTok) for brands in Greater Jakarta: content plans, design, Reels, posting and reports. Plus websites, wedding photography, product photography and digital ads.',
+      id: 'Creative agency di Tangerang yang meng-handle bisnismu dari social media sampai website: kelola Instagram & TikTok, konten & video Reels, foto produk, wedding, digital ads, dan pembuatan website.',
+      en: 'A creative agency in Tangerang that handles your business from social media to websites: Instagram & TikTok management, content & Reels, product and wedding photography, digital ads and web development.',
     },
-    h1: 'Jasa Kelola Social Media & Creative Agency',
+    h1: 'Creative Agency di Tangerang — dari Social Media sampai Website',
     priority: '1.0',
   },
   {
     path: '/services',
-    title: { id: 'Layanan — Social Media, Website, Foto & Digital Ads | Pulang Gawe Studio', en: 'Services — Social Media, Websites, Photography & Ads | Pulang Gawe Studio' },
+    title: { id: 'Layanan Creative Agency Tangerang — Social Media, Website, Foto & Ads | Pulang Gawe Studio', en: 'Services — Social Media, Websites, Photography & Ads | Pulang Gawe Studio' },
     desc: {
-      id: 'Semua layanan Pulang Gawe Studio: social media management, pembuatan website, wedding photography, foto produk, dan digital ads marketing dalam satu tim.',
+      id: 'Satu tim di Tangerang untuk semua kebutuhan digital brand kamu: social media management, pembuatan website, foto produk, wedding photography, dan digital ads.',
       en: 'All Pulang Gawe Studio services: social media management, website development, wedding photography, product photography and digital ads, in one team.',
     },
     h1: 'Layanan Pulang Gawe Studio',
@@ -39,7 +39,7 @@ export const ROUTES = [
   },
   {
     path: '/pricing',
-    title: { id: 'Harga Jasa Kelola Social Media | Pulang Gawe Studio', en: 'Social Media Management Pricing | Pulang Gawe Studio' },
+    title: { id: 'Harga Jasa Kelola Social Media Tangerang | Pulang Gawe Studio', en: 'Social Media Management Pricing | Pulang Gawe Studio' },
     desc: {
       id: 'Daftar harga paket jasa kelola Instagram & TikTok: jumlah konten, video Reels, caption, penjadwalan, dan laporan bulanan. Pilih paket sesuai kebutuhan brand kamu.',
       en: 'Instagram & TikTok management packages: content count, Reels, captions, scheduling and monthly reports. Pick the plan that fits your brand.',
@@ -49,7 +49,7 @@ export const ROUTES = [
   },
   {
     path: '/pricing/web',
-    title: { id: 'Harga Jasa Pembuatan Website | Pulang Gawe Studio', en: 'Website Development Pricing | Pulang Gawe Studio' },
+    title: { id: 'Harga Jasa Pembuatan Website Tangerang | Pulang Gawe Studio', en: 'Website Development Pricing | Pulang Gawe Studio' },
     desc: {
       id: 'Paket jasa pembuatan website untuk bisnis dan brand: landing page, company profile, desain responsif, dan siap tampil di Google.',
       en: 'Website development packages for businesses and brands: landing pages, company profiles, responsive design, ready for Google.',
@@ -59,7 +59,7 @@ export const ROUTES = [
   },
   {
     path: '/pricing/wedding',
-    title: { id: 'Harga Wedding Photography Jabodetabek | Pulang Gawe Studio', en: 'Wedding Photography Pricing, Greater Jakarta | Pulang Gawe Studio' },
+    title: { id: 'Harga Wedding Photography Tangerang & Jabodetabek | Pulang Gawe Studio', en: 'Wedding Photography Pricing, Greater Jakarta | Pulang Gawe Studio' },
     desc: {
       id: 'Paket wedding photography dan videografi untuk akad, resepsi, dan prewedding di area Jabodetabek.',
       en: 'Wedding photography and video packages for ceremonies, receptions and pre-wedding shoots in Greater Jakarta.',
@@ -69,7 +69,7 @@ export const ROUTES = [
   },
   {
     path: '/pricing/product',
-    title: { id: 'Harga Jasa Foto Produk | Pulang Gawe Studio', en: 'Product Photography Pricing | Pulang Gawe Studio' },
+    title: { id: 'Harga Jasa Foto Produk Tangerang | Pulang Gawe Studio', en: 'Product Photography Pricing | Pulang Gawe Studio' },
     desc: {
       id: 'Paket jasa foto produk untuk katalog, marketplace, dan konten social media. Hasil rapi, konsisten, dan siap jualan.',
       en: 'Product photography packages for catalogs, marketplaces and social media. Clean, consistent, ready to sell.',
@@ -79,7 +79,7 @@ export const ROUTES = [
   },
   {
     path: '/pricing/ads',
-    title: { id: 'Harga Jasa Iklan Digital (Digital Ads) | Pulang Gawe Studio', en: 'Digital Ads Management Pricing | Pulang Gawe Studio' },
+    title: { id: 'Harga Jasa Digital Ads Tangerang | Pulang Gawe Studio', en: 'Digital Ads Management Pricing | Pulang Gawe Studio' },
     desc: {
       id: 'Paket jasa digital ads marketing: riset audiens, materi iklan, pengaturan kampanye, dan laporan performa iklan.',
       en: 'Digital ads packages: audience research, ad creatives, campaign setup and performance reports.',
@@ -101,7 +101,7 @@ export const ROUTES = [
     path: '/about',
     title: { id: 'Tentang Kami | Pulang Gawe Studio', en: 'About Us | Pulang Gawe Studio' },
     desc: {
-      id: 'Kenali tim Pulang Gawe Studio, creative agency yang fokus membantu brand tumbuh lewat social media, dan cara kerja kami dari konsultasi sampai laporan.',
+      id: 'Kenali tim Pulang Gawe Studio, creative agency berbasis di Tangerang yang membantu brand tumbuh dari social media sampai website, dan cara kerja kami.',
       en: 'Meet the Pulang Gawe Studio team, a creative agency helping brands grow through social media, and how we work from consultation to reporting.',
     },
     h1: 'Tentang Pulang Gawe Studio',
@@ -119,9 +119,9 @@ export const ROUTES = [
   },
   {
     path: '/contact',
-    title: { id: 'Kontak & Konsultasi Gratis | Pulang Gawe Studio', en: 'Contact & Free Consultation | Pulang Gawe Studio' },
+    title: { id: 'Kontak & Konsultasi Gratis — Creative Agency Tangerang | Pulang Gawe Studio', en: 'Contact & Free Consultation | Pulang Gawe Studio' },
     desc: {
-      id: 'Hubungi Pulang Gawe Studio lewat WhatsApp untuk konsultasi gratis seputar social media, website, foto, dan iklan digital.',
+      id: 'Hubungi Pulang Gawe Studio, creative agency di Tangerang, lewat WhatsApp atau email untuk konsultasi gratis seputar social media, website, foto, dan iklan digital.',
       en: 'Contact Pulang Gawe Studio on WhatsApp for a free consultation on social media, websites, photography and digital ads.',
     },
     h1: 'Hubungi Pulang Gawe Studio',
@@ -142,15 +142,17 @@ export function jsonLd(site, path) {
     '@type': 'ProfessionalService',
     '@id': `${site}/#business`,
     name: NAME,
-    alternateName: 'Pulang Gawe',
+    alternateName: ['Pulang Gawe', 'Pulang Gawe Creative Studio'],
     description: ROUTES[0].desc.id,
     url: `${site}/`,
-    logo: `${site}/logo-dark.png`,
+    logo: `${site}/favicon-512.png`,
+    slogan: 'Creative agency di Tangerang — dari social media sampai website',
+    address: { '@type': 'PostalAddress', addressLocality: 'Tangerang', addressRegion: 'Banten', addressCountry: 'ID' },
     image: `${site}${OG_IMAGE}`,
     telephone: `+${BRAND.whatsapp}`,
     email: BRAND.email,
     priceRange: 'Rp',
-    areaServed: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi', 'Indonesia'].map((n) => ({ '@type': 'Place', name: n })),
+    areaServed: ['Tangerang', 'Tangerang Selatan', 'BSD', 'Jakarta', 'Bogor', 'Depok', 'Bekasi', 'Indonesia'].map((n) => ({ '@type': 'Place', name: n })),
     sameAs: [BRAND.instagram, BRAND.tiktok],
     knowsAbout: ['Social Media Management', 'Instagram', 'TikTok', 'Content Creation', 'Website Development', 'Wedding Photography', 'Product Photography', 'Digital Advertising'],
     hasOfferCatalog: {

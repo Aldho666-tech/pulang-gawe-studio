@@ -73,13 +73,13 @@ export const UI = {
 
 /* ---------------------------- BERANDA ---------------------------- */
 export const HOME = {
-  label: { id: 'Creative agency · Social media first', en: 'Creative agency · Social media first' },
+  label: { id: 'Creative agency · Tangerang', en: 'Creative agency · Tangerang' },
   line1: { id: 'Kami bikin brand', en: 'We make your brand' },
   line2: { id: 'kamu ramai dibicarakan', en: 'the talk of the feed' },
   giant: 'creative',
   sub: {
-    id: 'Pulang Gawe Studio mengelola social media brand kamu dari strategi sampai laporan — plus website, foto, dan iklan dalam satu tim.',
-    en: 'Pulang Gawe Studio runs your brand’s social media from strategy to reporting — plus websites, photos and ads, all in one team.',
+    id: 'Creative agency di Tangerang yang meng-handle brand kamu dari social media sampai website — konten, foto, dan iklan, semua dalam satu tim.',
+    en: 'A Tangerang-based creative agency that handles your brand from social media to websites — content, photos and ads, all in one team.',
   },
   statement: {
     id: 'Kami percaya brand yang konsisten akan diingat. Karena itu kami fokus mengelola social media — dari content plan, desain, video, sampai laporan — supaya kamu bisa fokus menjalankan bisnis.',

@@ -201,7 +201,7 @@ export function Footer() {
             <a href={wa()} target="_blank" rel="noreferrer">WhatsApp: {BRAND.whatsappLabel}</a>
             <a href={BRAND.instagram} target="_blank" rel="noreferrer">Instagram: {BRAND.instagramHandle}</a>
             <a href={`mailto:${BRAND.email}`}>Email: {BRAND.email}</a>
-            <span>Indonesia</span>
+            <span>Tangerang, Banten — Indonesia</span>
           </div>
         </div>
         <div className="ft-word" aria-hidden="true">
