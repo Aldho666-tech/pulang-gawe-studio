@@ -4,7 +4,7 @@
 //
 //  SITE_URL = domain resmi website (tanpa garis miring di akhir).
 // =====================================================================
-import { BRAND, FAQ, SERVICES } from './data.js';
+import { BRAND, FAQ, SERVICES, PRICING, LOCAL_SOCIAL } from './data.js';
 
 export const SITE_URL = 'https://pulanggawecreativestudio.com';
 
@@ -26,6 +26,19 @@ export const ROUTES = [
     },
     h1: 'Creative Agency di Tangerang — dari Social Media sampai Website',
     priority: '1.0',
+  },
+  {
+    path: '/jasa-kelola-sosial-media-tangerang',
+    title: {
+      id: 'Jasa Kelola Sosial Media Tangerang & BSD — Mulai Rp1,5 Juta/Bulan | Pulang Gawe Studio',
+      en: 'Social Media Management in Tangerang & BSD — From Rp1.5M/Month | Pulang Gawe Studio',
+    },
+    desc: {
+      id: 'Jasa kelola sosmed Tangerang, BSD, Serpong & sekitarnya mulai Rp1,5 juta/bulan. Content plan, desain feed, video Reels & TikTok, sesi foto, posting, dan laporan bulanan oleh creative agency Tangerang.',
+      en: 'Social media management in Tangerang, BSD, Serpong and nearby from Rp1.5M/month: content plans, feed design, Reels & TikTok, photo shoots, posting and monthly reports by a Tangerang creative agency.',
+    },
+    h1: 'Jasa Kelola Sosial Media Tangerang & BSD',
+    priority: '0.9',
   },
   {
     path: '/services',
@@ -168,6 +181,35 @@ export function jsonLd(site, path) {
     org,
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: NAME, inLanguage: 'id-ID', publisher: { '@id': `${site}/#business` } },
   ];
+  if (path === LOCAL_SOCIAL.path) {
+    graph.push({
+      '@type': 'Service',
+      name: 'Jasa Kelola Sosial Media Tangerang',
+      serviceType: 'Social Media Management',
+      provider: { '@id': `${site}/#business` },
+      areaServed: LOCAL_SOCIAL.areas.map((n) => ({ '@type': 'Place', name: n })),
+      url: `${site}${LOCAL_SOCIAL.path}`,
+      offers: PRICING.social.tiers.map((t) => ({
+        '@type': 'Offer',
+        name: `Paket ${t.name}`,
+        price: t.price,
+        priceCurrency: 'IDR',
+        description: t.features.id.join(', '),
+      })),
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: LOCAL_SOCIAL.faq.map((f) => ({ '@type': 'Question', name: f.q.id, acceptedAnswer: { '@type': 'Answer', text: f.a.id } })),
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${site}/services` },
+        { '@type': 'ListItem', position: 3, name: 'Jasa Kelola Sosial Media Tangerang', item: `${site}${LOCAL_SOCIAL.path}` },
+      ],
+    });
+  }
   if (path === '/faq') {
     graph.push({
       '@type': 'FAQPage',

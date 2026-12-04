@@ -10,6 +10,7 @@ import Work from './pages/Work';
 import Pricing from './pages/Pricing';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
+import LocalSocial from './pages/LocalSocial';
 
 const PAGES = {
   '/': Home,
@@ -19,6 +20,7 @@ const PAGES = {
   '/pricing': Pricing,
   '/faq': Faq,
   '/contact': Contact,
+  '/jasa-kelola-sosial-media-tangerang': LocalSocial,
 };
 
 function Site() {

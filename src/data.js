@@ -381,3 +381,58 @@ export const FEED_CLIENTS = FEED_BRANDS.map((b) => b.name).filter(Boolean);
 export const FEED = Array.from({ length: 6 }, (_, n) =>
   FEED_BRANDS.map((b) => ({ src: `/feed/${b.key}-${n + 1}.webp`, client: b.name }))
 ).flat();
+
+/* ======================================================================
+   HALAMAN KHUSUS SEO: Jasa Kelola Sosial Media Tangerang
+   (alamat: /jasa-kelola-sosial-media-tangerang)
+   ====================================================================== */
+export const LOCAL_SOCIAL = {
+  path: '/jasa-kelola-sosial-media-tangerang',
+  label: { id: 'Jasa kelola sosial media · Tangerang', en: 'Social media management · Tangerang' },
+  title: { id: 'Jasa Kelola Sosial Media Tangerang & BSD', en: 'Social Media Management in Tangerang & BSD' },
+  intro: {
+    id: 'Pulang Gawe Studio adalah creative agency di Tangerang yang mengelola Instagram dan TikTok bisnismu dari nol sampai rutin jalan: rencana konten, desain feed, video Reels, foto, posting, sampai laporan bulanan.',
+    en: 'Pulang Gawe Studio is a Tangerang creative agency that runs your Instagram and TikTok end to end: content plans, feed design, Reels, photos, posting and monthly reports.',
+  },
+  whyTitle: { id: 'Kenapa pakai jasa kelola sosmed di Tangerang?', en: 'Why hire a social media team in Tangerang?' },
+  why: [
+    {
+      t: { id: 'Tim dekat, bisa ketemu langsung', en: 'A nearby team you can meet' },
+      d: { id: 'Kami berbasis di Tangerang, jadi sesi foto dan video di tempat usahamu — di BSD, Serpong, Karawaci, Cikupa, atau sekitarnya — lebih mudah diatur.', en: 'We are based in Tangerang, so photo and video shoots at your place — BSD, Serpong, Karawaci, Cikupa and nearby — are easy to schedule.' },
+    },
+    {
+      t: { id: 'Satu tim dari sosmed sampai website', en: 'One team from social to web' },
+      d: { id: 'Konten, foto produk, iklan, dan website ditangani satu tim, jadi tampilan brand kamu konsisten di mana-mana.', en: 'Content, product photos, ads and websites are handled by one team, so your brand looks consistent everywhere.' },
+    },
+    {
+      t: { id: 'Sudah terbukti di Tangerang', en: 'Proven in Tangerang' },
+      d: { id: 'Akun Skymoon Apartemen di BSD yang kami kelola punya reels hingga 389 ribu views dari akun dengan ratusan followers.', en: 'The Skymoon Apartment account in BSD that we manage has reels reaching 389K views from an account with a few hundred followers.' },
+    },
+  ],
+  getTitle: { id: 'Yang kamu dapat', en: 'What you get' },
+  get: {
+    id: ['Riset brand & kompetitor', 'Content plan bulanan', 'Desain feed Instagram', 'Video Reels & TikTok', 'Sesi foto & foto edit', 'Caption & hashtag', 'Jadwal posting rutin', 'Balas komentar & DM (paket Pro)', 'Laporan performa bulanan', 'Saran iklan berbayar'],
+    en: ['Brand & competitor research', 'Monthly content plan', 'Instagram feed design', 'Reels & TikTok videos', 'Photo sessions & edited photos', 'Captions & hashtags', 'Regular posting schedule', 'Comment & DM replies (Pro plan)', 'Monthly performance report', 'Paid ads recommendations'],
+  },
+  priceTitle: { id: 'Harga jasa kelola sosial media Tangerang', en: 'Social media management pricing in Tangerang' },
+  priceNote: { id: 'Isi paket bisa disesuaikan dengan kebutuhanmu. Kontrak 3 bulan atau lebih dapat harga spesial.', en: 'Packages can be tailored to your needs. Contracts of 3 months or more get a special price.' },
+  areaTitle: { id: 'Area layanan', en: 'Service area' },
+  areaText: { id: 'Kami melayani bisnis di seluruh Tangerang Raya dan Jabodetabek. Untuk area di luar itu, konten tetap bisa kami kelola dari jarak jauh.', en: 'We serve businesses across Greater Tangerang and Jabodetabek. Outside that area, we can still manage your content remotely.' },
+  areas: ['Kota Tangerang', 'Tangerang Selatan', 'BSD City', 'Serpong', 'Gading Serpong', 'Alam Sutera', 'Karawaci', 'Lippo Village', 'Cikupa', 'Cikokol', 'Ciledug', 'Bintaro', 'Pamulang', 'Cisauk', 'Tigaraksa', 'Jakarta Barat'],
+  stepsTitle: { id: 'Cara kerja kami', en: 'How we work' },
+  steps: [
+    { t: { id: 'Konsultasi gratis', en: 'Free consultation' }, d: { id: 'Ngobrol lewat WhatsApp atau ketemu langsung di Tangerang untuk kenal bisnis dan targetmu.', en: 'Chat on WhatsApp or meet in Tangerang so we understand your business and goals.' } },
+    { t: { id: 'Strategi & content plan', en: 'Strategy & content plan' }, d: { id: 'Kami susun gaya visual, pilar konten, dan jadwal posting untuk satu bulan.', en: 'We set the visual style, content pillars and a one-month posting schedule.' } },
+    { t: { id: 'Produksi konten', en: 'Content production' }, d: { id: 'Sesi foto dan video, desain feed, edit Reels, dan tulis caption — kamu tinggal approve.', en: 'Photo and video shoots, feed design, Reels editing and captions — you just approve.' } },
+    { t: { id: 'Posting & laporan', en: 'Posting & reporting' }, d: { id: 'Konten diposting rutin, lalu tiap bulan kamu dapat laporan dan rencana perbaikan.', en: 'Content goes out on schedule, and every month you get a report and next steps.' } },
+  ],
+  faqTitle: { id: 'Pertanyaan seputar jasa kelola sosmed Tangerang', en: 'Questions about social media management in Tangerang' },
+  faq: [
+    { q: { id: 'Berapa harga jasa kelola sosial media di Tangerang?', en: 'How much does social media management cost in Tangerang?' }, a: { id: 'Di Pulang Gawe Studio paketnya mulai Rp1,5 juta per bulan (Starter), Rp3 juta (Growth, sudah termasuk sesi foto dan 50+ foto edit), dan Rp5,5 juta (Pro). Isi paket bisa disesuaikan dengan kebutuhanmu.', en: 'At Pulang Gawe Studio plans start at Rp1.5M per month (Starter), Rp3M (Growth, including a photo session and 50+ edited photos) and Rp5.5M (Pro). Packages can be tailored.' } },
+    { q: { id: 'Apakah bisa sesi foto dan video di lokasi usaha saya?', en: 'Can you shoot photos and videos at my place?' }, a: { id: 'Bisa. Kami berbasis di Tangerang, jadi sesi di BSD, Serpong, Karawaci, Cikupa, Alam Sutera, dan sekitarnya bisa langsung dijadwalkan.', en: 'Yes. We are based in Tangerang, so shoots in BSD, Serpong, Karawaci, Cikupa, Alam Sutera and nearby can be scheduled directly.' } },
+    { q: { id: 'Platform apa saja yang dikelola?', en: 'Which platforms do you manage?' }, a: { id: 'Instagram dan TikTok. Paket Pro mengelola keduanya sekaligus, termasuk balas komentar dan DM.', en: 'Instagram and TikTok. The Pro plan covers both, including comment and DM replies.' } },
+    { q: { id: 'Berapa lama minimal kontraknya?', en: 'What is the minimum contract?' }, a: { id: 'Minimal 1 bulan. Untuk hasil yang terasa, kami sarankan minimal 3 bulan — dan kontrak 3 bulan atau lebih dapat harga spesial.', en: 'One month minimum. For real results we recommend at least 3 months — and 3+ month contracts get a special price.' } },
+    { q: { id: 'Apakah Pulang Gawe juga bisa buat website?', en: 'Do you also build websites?' }, a: { id: 'Bisa. Kami creative agency yang meng-handle dari sosial media sampai website, termasuk landing page, company profile, dan toko online.', en: 'Yes. We handle everything from social media to websites, including landing pages, company profiles and online stores.' } },
+  ],
+  giant: { id: 'tangerang', en: 'tangerang' },
+};

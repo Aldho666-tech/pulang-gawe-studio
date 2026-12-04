@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTES, SITE_URL, OG_IMAGE, jsonLd } from '../src/seo.js';
-import { NAV, SERVICES } from '../src/data.js';
+import { NAV, SERVICES, LOCAL_SOCIAL as L, PRICING } from '../src/data.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, process.argv[2] || 'dist');
@@ -52,7 +52,17 @@ for (const r of ROUTES) {
   const services = r.path === '/' || r.path === '/services'
     ? `<ul>${SERVICES.map((s) => `<li><strong>${esc(s.title.id)}</strong> — ${esc(s.desc.id)}</li>`).join('')}</ul>`
     : '';
-  const body = `<div class="seo-fallback"><h1>${esc(r.h1)}</h1><p>${esc(r.desc.id)}</p>${services}<nav>${navHtml}</nav></div>`;
+  const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+  const local = r.path === L.path
+    ? `<p>${esc(L.intro.id)}</p>` +
+      `<h2>${esc(L.whyTitle.id)}</h2>` + L.why.map((w) => `<h3>${esc(w.t.id)}</h3><p>${esc(w.d.id)}</p>`).join('') +
+      `<h2>${esc(L.getTitle.id)}</h2><ul>${L.get.id.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` +
+      `<h2>${esc(L.priceTitle.id)}</h2><ul>${PRICING.social.tiers.map((t) => `<li><strong>${esc(t.name)} — ${rp(t.price)} ${esc(t.unit.id)}</strong>: ${esc(t.features.id.join(', '))}</li>`).join('')}</ul><p>${esc(L.priceNote.id)}</p>` +
+      `<h2>${esc(L.areaTitle.id)}</h2><p>${esc(L.areaText.id)}</p><ul>${L.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` +
+      `<h2>${esc(L.stepsTitle.id)}</h2><ol>${L.steps.map((s) => `<li><strong>${esc(s.t.id)}</strong> — ${esc(s.d.id)}</li>`).join('')}</ol>` +
+      `<h2>${esc(L.faqTitle.id)}</h2>${L.faq.map((f) => `<h3>${esc(f.q.id)}</h3><p>${esc(f.a.id)}</p>`).join('')}`
+    : '';
+  const body = `<div class="seo-fallback"><h1>${esc(r.h1)}</h1><p>${esc(r.desc.id)}</p>${services}${local}<nav>${navHtml}<a href="${L.path}">Jasa kelola sosial media Tangerang</a></nav></div>`;
 
   const html = template
     .replace(/\n\s*<title>[\s\S]*?<\/title>/, '')

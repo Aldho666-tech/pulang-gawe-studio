@@ -202,6 +202,7 @@ export function Footer() {
             <a href={BRAND.instagram} target="_blank" rel="noreferrer">Instagram: {BRAND.instagramHandle}</a>
             <a href={`mailto:${BRAND.email}`}>Email: {BRAND.email}</a>
             <span>Tangerang, Banten — Indonesia</span>
+            <Link to="/jasa-kelola-sosial-media-tangerang" className="ft-seo-link">{t({ id: 'Jasa kelola sosial media Tangerang', en: 'Social media management in Tangerang' })} →</Link>
           </div>
         </div>
         <div className="ft-word" aria-hidden="true">
